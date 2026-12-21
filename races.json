@@ -1,0 +1,538 @@
+[
+  {
+    "id": "joyful",
+    "series": "joyful",
+    "name": "心晴跑・跑傳情",
+    "region": "香港",
+    "place": "啟德海濱花園",
+    "date": "2027-02-28",
+    "url": "https://www.jmhf.org/joyfulcharityrun2027",
+    "km": 10,
+    "tags": [
+      "休閒",
+      "慈善"
+    ],
+    "limit": 120,
+    "start": "09:30",
+    "route": "啟德承豐道公園起步，啟德海濱花園一帶。大會列明實際距離可能略有差異。",
+    "end": "2027-01-24",
+    "method": "額滿即止",
+    "check": "心晴",
+    "kind": "joy",
+    "note": "跑手包領取安排於 2 月 5 日或之前通知。"
+  },
+  {
+    "id": "kai",
+    "series": "kai",
+    "name": "啟德飛步跑",
+    "region": "香港",
+    "place": "啟德青年運動場",
+    "date": "2027-02-21",
+    "url": "https://kaitakrun.sportsoho.com/",
+    "km": 10,
+    "tags": [
+      "休閒",
+      "娛樂"
+    ],
+    "fee": "HK$260",
+    "route": "啟德青年運動場及體育園一帶，沿途可望維港。",
+    "method": "先到先得",
+    "check": "飛步跑",
+    "form": "https://kaitakrun.sportsoho.com/form/enrolment-form",
+    "suggest": 90,
+    "note": "有計時，不設排名。90 分鐘係建議完成時間，較遲返園可能需等候。",
+    "group": "繽紛組",
+    "start": "08:45"
+  },
+  {
+    "id": "kai-challenge",
+    "series": "kai",
+    "name": "啟德飛步跑",
+    "region": "香港",
+    "place": "啟德青年運動場",
+    "date": "2027-02-21",
+    "url": "https://kaitakrun.sportsoho.com/",
+    "km": 10,
+    "tags": [
+      "競技"
+    ],
+    "fee": "HK$260",
+    "route": "啟德青年運動場及體育園一帶，沿途可望維港。",
+    "method": "先到先得",
+    "check": "飛步跑",
+    "form": "https://kaitakrun.sportsoho.com/form/enrolment-form",
+    "suggest": 90,
+    "note": "90 分鐘係大會建議時間。較遲返到園區可能要等其他組別通過。",
+    "group": "挑戰組",
+    "start": "07:30",
+    "suffix": "challenge"
+  },
+  {
+    "id": "love",
+    "series": "love",
+    "name": "明愛之友慈善跑",
+    "region": "香港",
+    "place": "香港科學園",
+    "date": "2027-01-31",
+    "url": "https://runwithlove.org.hk/zh-hant/",
+    "km": 10,
+    "tags": [
+      "慈善",
+      "競技"
+    ],
+    "end": "2026-12-31",
+    "group": "個人挑戰賽",
+    "fee": "HK$380",
+    "route": "香港科學園出發，詳細路線見組別路線圖。",
+    "map": "https://runwithlove.org.hk/zh-hant/event_details/",
+    "form": "https://runwithlove.org.hk/zh-hant/registration/",
+    "kind": "love",
+    "check": "明愛之友",
+    "start": "08:30"
+  },
+  {
+    "id": "love-5",
+    "series": "love",
+    "name": "明愛之友慈善跑",
+    "region": "香港",
+    "place": "香港科學園",
+    "date": "2027-01-31",
+    "url": "https://runwithlove.org.hk/zh-hant/",
+    "km": 5,
+    "tags": [
+      "慈善",
+      "競技"
+    ],
+    "end": "2026-12-31",
+    "group": "個人挑戰賽",
+    "fee": "HK$380",
+    "route": "香港科學園出發，詳細路線見組別路線圖。",
+    "map": "https://runwithlove.org.hk/zh-hant/event_details/",
+    "form": "https://runwithlove.org.hk/zh-hant/registration/",
+    "kind": "love",
+    "check": "明愛之友",
+    "start": "10:00"
+  },
+  {
+    "id": "samaritan",
+    "series": "samaritan",
+    "name": "撒記慈善陪你跑",
+    "region": "香港",
+    "place": "沙田科學園",
+    "date": "2027-03-21",
+    "url": "https://runforlife2027.sportsoho.com/zh-hant/event-details/event-details",
+    "km": 10,
+    "tags": [
+      "休閒",
+      "慈善"
+    ],
+    "method": "先到先得",
+    "form": "https://runforlife2027.sportsoho.com/zh-hant/form/enrolment-form",
+    "check": "撒記慈善",
+    "start": "08:00",
+    "fee": "最低捐款 HK$350",
+    "route": "香港科學園高錕會議中心廣場（金蛋）集合。活動資料頁附路線圖。"
+  },
+  {
+    "id": "street",
+    "series": "street",
+    "name": "街馬・社區跑",
+    "region": "香港",
+    "place": "將軍澳",
+    "date": "2027-02-14",
+    "url": "https://www.streetathon.com/tc/nr_eventinfo.php",
+    "km": 10,
+    "tags": [
+      "競技"
+    ],
+    "route": "將藍公路單車徑起終點，近將藍公路花園。每 5 分鐘分批起跑。",
+    "check": "將藍公路",
+    "fee": "HK$350",
+    "apply": "https://www.streetathon.com/tc/registration.php",
+    "group": "個人／雙人組",
+    "limit": 105,
+    "start": "10:45",
+    "note": "中午 12:30 截跑。遲出發會減少實際可用時間。"
+  },
+  {
+    "id": "street-5",
+    "series": "street",
+    "name": "街馬・社區跑",
+    "region": "香港",
+    "place": "將軍澳",
+    "date": "2027-02-14",
+    "url": "https://www.streetathon.com/tc/nr_eventinfo.php",
+    "km": 5,
+    "tags": [
+      "競技"
+    ],
+    "route": "將藍公路單車徑起終點，近將藍公路花園。每 5 分鐘分批起跑。",
+    "check": "將藍公路",
+    "fee": "HK$350",
+    "apply": "https://www.streetathon.com/tc/registration.php",
+    "group": "個人／雙人組",
+    "limit": 60,
+    "start": "09:30",
+    "note": "上午 10:30 截跑。雙人組有年齡限制。"
+  },
+  {
+    "id": "pok",
+    "series": "pok",
+    "name": "博愛中環慈善跑",
+    "region": "香港",
+    "place": "中環添馬公園",
+    "date": "2027-02-14",
+    "url": "https://pokoirun.hk/zh-hant/important-date",
+    "km": 10,
+    "tags": [
+      "競技",
+      "慈善"
+    ],
+    "group": "個人賽",
+    "start": "07:20",
+    "fee": "HK$350",
+    "limit": 90,
+    "check": "博愛中環",
+    "method": "先到先得",
+    "form": "https://pokoirun.hk/zh-hant/form/enrolment-form",
+    "map": "https://pokoirun.hk/zh-hant/event-details",
+    "kind": "pok",
+    "state": "full",
+    "begin": "2026-10-08",
+    "end": "2027-01-03",
+    "route": "添馬公園起跑。干諾道中約 2.5 公里及 3.2 公里處暫定分別於 07:45、07:55 截跑。"
+  },
+  {
+    "id": "chest",
+    "series": "chest",
+    "name": "公益金 × 新鴻基地產慈善馬拉松",
+    "region": "香港",
+    "place": "西沙 GO PARK",
+    "date": "2027-01-31",
+    "url": "https://www.ccshkpgochallenge.com/",
+    "km": 10,
+    "tags": [
+      "慈善",
+      "競技"
+    ],
+    "route": "西沙 GO PARK 出發，途經西沙及馬鞍山一帶。",
+    "check": "公益金",
+    "form": "https://www.ccshkpgochallenge.com/zh-hant/form/enrolment-form",
+    "state": "full",
+    "group": "公眾組",
+    "limit": 90,
+    "start": "08:35",
+    "fee": "最低捐款 HK$288"
+  },
+  {
+    "id": "chest-21.0975",
+    "series": "chest",
+    "name": "公益金 × 新鴻基地產慈善馬拉松",
+    "region": "香港",
+    "place": "西沙 GO PARK",
+    "date": "2027-01-31",
+    "url": "https://www.ccshkpgochallenge.com/",
+    "km": 21.0975,
+    "tags": [
+      "慈善",
+      "競技"
+    ],
+    "route": "西沙 GO PARK 出發，途經西沙及馬鞍山一帶。",
+    "check": "公益金",
+    "form": "https://www.ccshkpgochallenge.com/zh-hant/form/enrolment-form",
+    "state": "full",
+    "group": "公眾組",
+    "limit": 180,
+    "start": "08:15",
+    "fee": "最低捐款 HK$388"
+  },
+  {
+    "id": "schkm",
+    "series": "schkm",
+    "name": "渣打香港馬拉松",
+    "region": "香港",
+    "place": "香港",
+    "date": "2027-01-17",
+    "url": "https://www.hkmarathon.com/zh-hant/important-dates/",
+    "km": 10,
+    "tags": [
+      "競技"
+    ],
+    "check": "渣打香港馬拉松",
+    "begin": "2026-09-11T14:00",
+    "end": "2026-09-20T19:00",
+    "group": "公眾抽籤",
+    "method": "抽籤",
+    "map": "https://www.hkmarathon.com/zh-hant/race-information",
+    "steps": [
+      [
+        "首輪結果",
+        "2026-09-25T14:00"
+      ],
+      [
+        "首輪付款截止",
+        "2026-10-02T23:59"
+      ],
+      [
+        "次輪結果",
+        "2026-10-07T14:00"
+      ],
+      [
+        "次輪付款截止",
+        "2026-10-10T23:59"
+      ]
+    ]
+  },
+  {
+    "id": "schkm-21.0975",
+    "series": "schkm",
+    "name": "渣打香港馬拉松",
+    "region": "香港",
+    "place": "香港",
+    "date": "2027-01-17",
+    "url": "https://www.hkmarathon.com/zh-hant/important-dates/",
+    "km": 21.0975,
+    "tags": [
+      "競技"
+    ],
+    "check": "渣打香港馬拉松",
+    "begin": "2026-09-11T14:00",
+    "end": "2026-09-20T19:00",
+    "group": "公眾抽籤",
+    "method": "抽籤",
+    "map": "https://www.hkmarathon.com/zh-hant/race-information",
+    "steps": [
+      [
+        "首輪結果",
+        "2026-09-25T14:00"
+      ],
+      [
+        "首輪付款截止",
+        "2026-10-02T23:59"
+      ],
+      [
+        "次輪結果",
+        "2026-10-07T14:00"
+      ],
+      [
+        "次輪付款截止",
+        "2026-10-10T23:59"
+      ]
+    ]
+  },
+  {
+    "id": "schkm-42.195",
+    "series": "schkm",
+    "name": "渣打香港馬拉松",
+    "region": "香港",
+    "place": "香港",
+    "date": "2027-01-17",
+    "url": "https://www.hkmarathon.com/zh-hant/important-dates/",
+    "km": 42.195,
+    "tags": [
+      "競技"
+    ],
+    "check": "渣打香港馬拉松",
+    "begin": "2026-09-11T14:00",
+    "end": "2026-09-20T19:00",
+    "group": "公眾抽籤",
+    "method": "抽籤",
+    "map": "https://www.hkmarathon.com/zh-hant/race-information",
+    "steps": [
+      [
+        "首輪結果",
+        "2026-09-25T14:00"
+      ],
+      [
+        "首輪付款截止",
+        "2026-10-02T23:59"
+      ],
+      [
+        "次輪結果",
+        "2026-10-07T14:00"
+      ],
+      [
+        "次輪付款截止",
+        "2026-10-10T23:59"
+      ]
+    ],
+    "limit": 360,
+    "fee": "本地 HK$600",
+    "route": "尖沙咀彌敦道起步，終點維多利亞公園。"
+  },
+  {
+    "id": "earth",
+    "series": "earth",
+    "name": "國家地理路跑",
+    "region": "台灣",
+    "place": "台北",
+    "date": "2027-03-14",
+    "url": "https://irunner.biji.co/2027NGR",
+    "km": 10,
+    "tags": [
+      "休閒",
+      "主題"
+    ],
+    "original": "RUN FOR EARTH",
+    "begin": "2026-10-01T12:00",
+    "end": "2027-01-07T23:59",
+    "method": "額滿即止",
+    "limit": 100,
+    "check": "國家地理路跑",
+    "kind": "earth",
+    "apply": "https://irunner.biji.co/2027NGR/signup",
+    "map": "https://irunner.biji.co/2027NGR?page=5615",
+    "route": "總統府前凱達格蘭大道起跑，主會場喺大佳河濱公園。因應工程或會改線。",
+    "travel": "海外跑手須於 3 月 13 日 14:00–17:00 到凱達格蘭大道服務台領取物資。建議星期六中午前抵達，住至少一晚。",
+    "fee": "NT$1,090 ＋ 晶片押金 NT$100",
+    "group": "慢跑組",
+    "start": "06:00",
+    "note": "有晶片計時，不設排名。05:20 前寄物，07:40 截跑。"
+  },
+  {
+    "id": "earth-race",
+    "series": "earth",
+    "name": "國家地理路跑",
+    "region": "台灣",
+    "place": "台北",
+    "date": "2027-03-14",
+    "url": "https://irunner.biji.co/2027NGR",
+    "km": 10,
+    "tags": [
+      "競技",
+      "主題"
+    ],
+    "original": "RUN FOR EARTH",
+    "begin": "2026-10-01T12:00",
+    "end": "2027-01-07T23:59",
+    "method": "額滿即止",
+    "limit": 100,
+    "check": "國家地理路跑",
+    "kind": "earth",
+    "apply": "https://irunner.biji.co/2027NGR/signup",
+    "map": "https://irunner.biji.co/2027NGR?page=5615",
+    "route": "總統府前凱達格蘭大道起跑，主會場喺大佳河濱公園。因應工程或會改線。",
+    "travel": "海外跑手須於 3 月 13 日 14:00–17:00 到凱達格蘭大道服務台領取物資。建議星期六中午前抵達，住至少一晚。",
+    "fee": "NT$1,090 ＋ 晶片押金 NT$100",
+    "group": "挑戰組",
+    "start": "05:50",
+    "suffix": "race",
+    "note": "設排名，05:20 前寄物，07:40 截跑。"
+  },
+  {
+    "id": "life",
+    "series": "life",
+    "name": "理想生活・跑癮症候群",
+    "region": "台灣",
+    "place": "新北市三重區",
+    "date": "2027-04-11",
+    "url": "https://www.ctrun.com.tw/Activity?EventMain_ID=376",
+    "km": 10,
+    "tags": [
+      "休閒",
+      "主題"
+    ],
+    "start": "07:00",
+    "group": "跑癮組",
+    "begin": "2026-12-17",
+    "end": "2027-01-29",
+    "kind": "life",
+    "check": "跑癮症候群",
+    "route": "新北大都會公園水漾啵啵廣場，河岸公園路線。",
+    "travel": "賽前物資郵寄。香港跑手訂機票前先向大會確認收件地址及代收安排。建議前一晚住三重附近。",
+    "limit": 150,
+    "fee": "NT$1,190 ＋ 晶片押金 NT$100",
+    "method": "額滿即止"
+  },
+  {
+    "id": "soja",
+    "series": "soja",
+    "name": "總社吉備路馬拉松",
+    "region": "日本",
+    "place": "岡山縣總社市",
+    "date": "2027-02-28",
+    "url": "https://runjapan.jp/entry/runtes/smp/competitiondetail.do?raceId=E339150&div=1",
+    "km": 10,
+    "tags": [
+      "競技"
+    ],
+    "original": "Soja Kibiji Marathon",
+    "limit": 90,
+    "group": "海外組",
+    "fee": "一般 ¥6,100",
+    "route": "總社商工會議所東側路口出發，終點總社市體育中心停車場。設一個中途關門點。",
+    "start": "09:00",
+    "check": "Soja Kibiji",
+    "kind": "japan",
+    "begin": "2026-10-01T00:00",
+    "end": "2027-01-03T23:59",
+    "method": "額滿即止",
+    "travel": "Run Japan 海外入口。報到時派號碼布，時間及地點待定。建議預留前一晚，出發前核對大會電郵。"
+  },
+  {
+    "id": "okinawa",
+    "series": "okinawa",
+    "name": "沖繩馬拉松",
+    "region": "日本",
+    "place": "沖繩市",
+    "date": "2027-02-21",
+    "url": "https://runjapan.jp/entry/runtes/smp/competitiondetail.do?raceId=E338650",
+    "km": 10,
+    "tags": [
+      "競技"
+    ],
+    "original": "Okinawa Marathon",
+    "group": "海外組",
+    "start": "09:40",
+    "check": "Okinawa Marathon",
+    "kind": "japan",
+    "begin": "2026-08-01T00:00",
+    "end": "2026-12-13T23:59",
+    "limit": 80,
+    "fee": "一般 ¥7,500",
+    "route": "沖繩縣綜合運動公園起終點，途中設一個關門點。",
+    "travel": "大會提供接駁車，出發前核對上車地點及物資領取時段。"
+  },
+  {
+    "id": "seoul",
+    "series": "seoul",
+    "name": "首爾馬拉松",
+    "region": "韓國",
+    "place": "首爾・蠶室",
+    "date": "2027-03-21",
+    "url": "https://en.seoul-marathon.com/60/?bmode=view&idx=173536131",
+    "km": 10,
+    "tags": [
+      "競技"
+    ],
+    "original": "Seoul Marathon",
+    "group": "海外組",
+    "fee": "US$100",
+    "check": "2027 SEOUL MARATHON",
+    "begin": "2026-09-01T10:00",
+    "route": "10K 暫定於蠶室綜合運動場集合。",
+    "map": "https://en.seoul-marathon.com/83",
+    "travel": "海外跑手要喺比賽日前親身到博覽會領包，最少預留前一晚。10K 毋須提交達標成績。",
+    "heat": "2025 年網上 10K 報名 45 分鐘額滿。該年數據未有分拆海外名額。",
+    "proof": "https://faq.donga.com/NEWS/Economy/article/all/20250321/131252493/1"
+  },
+  {
+    "id": "macao",
+    "series": "macao",
+    "name": "澳門國際十公里長跑賽",
+    "region": "澳門",
+    "place": "澳門",
+    "date": "",
+    "url": "https://www.macao10k.com/zh",
+    "km": 10,
+    "tags": [
+      "休閒"
+    ],
+    "check": "澳門國際十公里",
+    "kind": "watch",
+    "last": "2026 年 1 月 31 日 09:00 開報，3 月 15 日比賽，共 7,000 個十公里名額。",
+    "proof": "https://www.sport.gov.mo/zh/events/timetable/type/item/id/12079",
+    "route": "上屆由西灣湖廣場跑經西灣大橋及金光大道，終點氹仔運動場。新一屆待公布。",
+    "travel": "上屆早上 7 時起跑。待確認新一屆領包時間再決定住宿。"
+  }
+]

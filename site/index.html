@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092f34">
+<meta name="description" content="睇香港同亞洲跑步賽事、報名截止、關門時間及歷屆紀錄。">
+<title>Run Radar 跑步雷達 · 香港及亞洲賽事</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23092f34'/%3E%3Cpath fill='%23c5f76c' d='M5 26L12 9H28L25 19L20 20L25 26H17L13 19H19L21 15H16L11 26Z'/%3E%3C/svg%3E">
+<style>@@CSS@@</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#" id="home"><svg width="44" height="36" viewBox="0 0 44 36" aria-hidden="true"><path fill="#069776" d="M1 32 15 4h8L9 32zm14 0 8-16h7l2-5h-9l4-7h11q7 0 4 7l-4 8q-2 4-7 4l5 9H26l-3-7-3 7Z"/></svg>RUN<span>RADAR</span></a>
+<nav aria-label="網站分頁" id="nav"></nav>
+<button id="saved" class="saved"></button>
+</div></header>
+<main class="wrap">
+<section class="hero" id="hero">@@ART@@
+<div class="intro"><div class="edition">HONG KONG &amp; ASIA <i></i> 2027</div>
+<h1>下一場，跑邊度<span>？</span></h1>
+<div id="quick"></div>
+</div></section>
+<div class="sync"><span id="asOf"></span><button data-view="log" id="logLink">查看更新紀錄 →</button></div>
+<div id="tabs" class="tabs"></div>
+<section id="controls">
+<div class="tools"><label class="search" id="searchLabel"><input type="search" id="search" placeholder="搜尋賽事、地點…" aria-label="搜尋賽事、地點"></label>
+<select id="dist" aria-label="距離"><option value="">所有距離</option><option>10K</option><option>8–11K</option><option>5K</option><option>半馬</option><option>全馬</option></select>
+<select id="region" aria-label="地區"><option value="">所有地區</option><option>香港</option><option>澳門</option><option>台灣</option><option>日本</option><option>韓國</option></select>
+<button id="filter">篩選</button></div>
+<div id="active"></div>
+</section>
+<div id="content"></div>
+<footer><b>RUN RADAR</b><span>報名時間以香港時間顯示 · 餘額及最新安排以主辦方為準</span><button id="about">資料來源與限制</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div role="status" id="toast"></div>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>@@CODE@@</script></body></html>

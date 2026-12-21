@@ -1,0 +1,77 @@
+name: Daily race calendar
+on:
+  schedule:
+    - cron: '17 23 * * *'
+  workflow_dispatch:
+    inputs:
+      bootstrap:
+        description: First publication only (no previous deployment)
+        type: boolean
+        default: false
+      restore_run:
+        description: Optional trusted successful run ID for restoring history
+        required: false
+        type: string
+permissions: {}
+concurrency:
+  group: race-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+      actions: read
+      deployments: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: node --test test.js
+      - name: Load last published history
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INITIAL: ${{ inputs.bootstrap }}
+          RESTORE: ${{ inputs.restore_run }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$RESTORE" ]]; then
+            [[ "$RESTORE" =~ ^[0-9]+$ ]]
+            [[ "$(gh run view "$RESTORE" --json conclusion,workflowName,headBranch --jq '[.conclusion,.workflowName,.headBranch]|join(":")')" == "success:Daily race calendar:main" ]]
+            gh run download "$RESTORE" -n race-history -D backup
+            cp backup/history.json previous.json
+          elif [[ "$INITIAL" == true ]]; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages" --jq length)" = 0
+            cp seed.json previous.json
+          else
+            url="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)"
+            curl --fail --silent --show-error --retry 3 --max-time 30 "${url%/}/history.json?v=$GITHUB_RUN_ID" -o previous.json
+          fi
+      - run: node refresh.js
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: race-history
+          path: public/history.json
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
