@@ -220,3 +220,126 @@ test('an unverified listing does not reopen a full group before its deadline',as
   const opened=await update(later,fetchDay('報名中'),'2026-12-24T01:00:00Z')
   assert.equal(status(opened.races.find(r=>r.id===group.id),Date.parse(next)),'賽曆登記期')
 })
+
+const {parseEntry,checkPeriod,sourceFor,applyEntry,enrichEntries}=require('./entry')
+const {withinPeriod}=require('./site/state')
+const street=races.find(r=>r.id==='street')
+const exampleForm='街馬 - 社區跑 10 km 週日 2027年2月14日 · 10:45 起步時間 10:45 報名截止 2027/01/14 報名中 立即報名'
+const examplePeriod='報名開始 2026-11-19 12:00 報名截止 2027-01-14 23:59'
+
+test('WeRun pairs distance, date, start time and precise cutoff',()=>{
+  const s=sourceFor(street)
+  const other=exampleForm.replace('10 km','5 km').replace('報名中','已額滿')
+  assert.deepEqual(parseEntry(s,street,other+exampleForm+examplePeriod),{kind:'open',begin:'2026-11-19T12:00',end:'2027-01-14T23:59'})
+  assert.throws(()=>parseEntry(s,street,other+examplePeriod))
+  assert.throws(()=>parseEntry(s,street,exampleForm.replace('14日','13日')))
+  assert.throws(()=>parseEntry(s,street,exampleForm.replaceAll('10:45','09:30')))
+  assert.equal(parseEntry(s,street,exampleForm+exampleForm.replace('報名中','已額滿')).kind,'partial')
+  const open={...street,entry:{kind:'open'},end:'2027-01-14T23:59'}
+  assert.equal(status(open,Date.parse('2027-01-14T15:59:59Z')),'報名期內')
+  assert.equal(status(open,Date.parse('2027-01-14T16:00:00Z')),'已截止')
+})
+test('RaceResults series end cannot masquerade as a station deadline',()=>{
+  const r={date:'2027-01-31',km:10},s={rule:'raceresults',marker:'玄武鎮',series:true}
+  const body='Registration closes 26 February 2027 12:00 Register Now 玄武鎮 10 km 31 January 2027 Starts at 09:00'
+  const v=parseEntry(s,r,body)
+  assert.equal(v.kind,'series')
+  assert.equal(v.end,undefined)
+  assert.equal(v.seriesEnd,'2027-02-26T12:00')
+  assert.throws(()=>parseEntry(s,r,body.replace('10 km','20 km')))
+  assert.equal(parseEntry({...s,series:false},r,body.replace('26 February','26 January')).end,'2027-01-26T12:00')
+  assert.throws(()=>checkPeriod({end:'2027-02-29'},r))
+})
+test('official forms require positive evidence for the target distance',()=>{
+  const form={rule:'sportsoho',marker:'Test'}
+  const r={date:'2027-01-31',km:10}
+  assert.equal(parseEntry(form,r,'Test 2027 報名表 下一步').kind,'form')
+  assert.equal(parseEntry(form,r,'Test 2027 報名表 名額已滿。').kind,'full')
+  assert.throws(()=>parseEntry(form,r,'Test 2025 報名表 已截止報名'))
+  assert.throws(()=>parseEntry(form,r,'Test 2027 報名表 3公里 名額已滿 下一步'))
+  assert(!withinPeriod({...r,entry:{kind:'form'}},Date.parse(at)))
+  const joy={rule:'joymiles',marker:'Race'}
+  const page='Race 比賽日期2027年1月31日 報名日期：2026年11月16日－2026年12月31日 加入購物車 <div class="elementor-countdown-expire--message">報名已截止</div>'
+  assert.equal(parseEntry(joy,r,page).end,'2026-12-31')
+  assert.throws(()=>parseEntry(joy,r,'<title>Waiting Room</title>'+page))
+  assert.equal(parseEntry({rule:'jotform',marker:'Race'},r,'Race 2027.1.31 截止日期 Registration Deadline 2027.1.2 登記及付款').end,'2027-01-02')
+})
+test('station-specific tentative dates stay out of confirmed entries',()=>{
+  const r={km:16.4,date:'2027-01-31'}
+  const v=parseEntry({marker:'港島徑',rule:'four'},r,'截止報名日期 (暫定): 港島徑: 2027年1月24日 衛奕信徑: 2027年2月27日')
+  applyEntry(r,{...v,at},at)
+  assert.equal(r.end,'2027-01-24')
+  assert.equal(status(r,Date.parse(at)),'暫定截止')
+  assert(!withinPeriod(r,Date.parse(at)))
+  assert.equal(status(r,Date.parse('2027-01-26')),'待核實')
+})
+test('a blocked form preserves dated evidence without claiming a fresh check, then recovers',async()=>{
+  const {monitor}=require('./monitor')
+  const row={...street},day=async (r,old,get,when)=>enrichEntries([r],new Map([[r.id,old]]),get,when,monitor(null,when))
+  await day(row,null,async()=>exampleForm+examplePeriod,at)
+  const later={...street}
+  await day(later,row,async()=>{throw Error('403')},next)
+  assert.equal(later.end,row.end)
+  assert.equal(later.entry.at,at)
+  assert.equal(status(later,Date.parse(next)),'上次報名中')
+  assert(!withinPeriod(later,Date.parse(next)))
+  const fresh={...street}
+  await day(fresh,later,async()=>exampleForm.replace('報名中','已額滿'),next)
+  assert.equal(status(fresh,Date.parse(next)),'已額滿')
+  const closed={...street,state:'closed'}
+  applyEntry(closed,row.entry,next)
+  assert.equal(status(closed,Date.parse(next)),'已截止')
+  const nextYear={...street,date:'2028-02-14'}
+  await day(nextYear,row,async()=>{throw Error('403')},next)
+  assert.equal(nextYear.entry,undefined)
+})
+test('automatic readers use only supported HTTPS event routes',()=>{
+  const sample={name:'新跑步賽',series:'new',url:'https://werun.hk/race/NEW27'}
+  assert.equal(sourceFor(sample).rule,'werun')
+  for(const url of ['https://example.org/event/123','https://werun.hk/other','http://werun.hk/race/NEW27'])
+    assert.equal(sourceFor({...sample,url}),undefined)
+})
+test('local supplement saves public observations only, without resetting stale timestamps',()=>{
+  const {collect}=require('./local-check')
+  const v={kind:'open',at,end:'2027-01-14',url:'https://werun.hk/race/HKS27-NR'}
+  const first=collect({asOf:at,races:[{...street,entry:v,ignored:'private test payload'}]}, {})
+  assert.deepEqual(first[street.id],{date:street.date,km:10,entry:v})
+  assert.deepEqual(collect({asOf:next,races:[{...street,entry:{...v,stale:true}}]},first),first)
+})
+
+test('fresh extensions survive stale platform evidence and conflicting periods need verification',()=>{
+  const row={...street,checked:next,end:'2027-01-17'}
+  applyEntry(row,{at,kind:'closed',end:'2026-12-22'},next)
+  assert.equal(row.end,'2027-01-17')
+  assert.equal(status(row,Date.parse(next)),'待核實')
+  assert(!withinPeriod(row,Date.parse(next)))
+  const later={...street,checked:next,begin:'2027-01-03'}
+  applyEntry(later,{at,kind:'open',end:'2026-12-31'},next)
+  assert.equal(later.end,undefined)
+  assert.equal(later.entry.conflict,true)
+})
+test('snapshots expire after 36 hours even if the scheduler never runs again',()=>{
+  const now=Date.parse(at)+36*3600000
+  const row={...street,checked:next,entry:{at,kind:'open'},end:'2027-01-14'}
+  assert(withinPeriod(row,now))
+  assert(!withinPeriod(row,now+1))
+  assert.equal(status(row,now+1),'上次報名中')
+  assert.equal(status({...row,entry:undefined,checked:at},now+1),'待核實')
+  assert.equal(status({...row,state:'full'},now+1),'已額滿')
+})
+test('calendar labels distinguish series, tentative and full groups',()=>{
+  const {cutoffLabel}=require('./site/state')
+  for(const [kind,expected] of [['series','系列截止'],['tentative','暫定截止'],['open','截止']])
+    assert.equal(cutoffLabel({...street,entry:{kind}},Date.parse(at)),expected)
+  assert.equal(cutoffLabel({...street,state:'full'},Date.parse(at)),'原定截止（已額滿）')
+})
+test('a deadline passing during consecutive outages is logged once',()=>{
+  const row={...street,checked:at,end:'2026-12-23',entry:{at,kind:'open'}}
+  let snapshot=merge(null,[row],at)
+  for(const date of [next,'2026-12-24T01:00:00Z','2026-12-25T01:00:00Z']){
+    snapshot=merge(snapshot,[{...row,failed:true,entry:{...row.entry,stale:true}}],date)
+  }
+  const transitions=snapshot.log.filter(x=>x.diff.some(s=>s.endsWith('→ 已截止')))
+  assert.equal(transitions.length,1)
+  assert.equal(transitions[0].from,at)
+})

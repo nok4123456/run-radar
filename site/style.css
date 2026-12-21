@@ -177,3 +177,9 @@ footer{justify-content:center;text-align:center}
 .method p{margin:5px 0}
 .health .link{min-height:34px}
 @media(max-width:520px){.method{padding-left:14px}.source summary{padding:13px 10px;gap:8px}.metrics div{font-size:12px}.checklink{font-size:13px;padding:12px}}
+
+.end .sourceStamp{font-size:11px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+.entryBox{margin:12px 0 18px;background:#eef7f3;border-radius:12px;padding:12px 14px;color:#204842;font-size:13px}
+.entryBox p{color:var(--ink);margin:5px 0 0}
+.entryBox .link{margin:2px 0 0;min-height:30px}
+@media(max-width:760px){.end{padding-left:39%}.limit{max-width:38%}.end small{font-size:12px}.end .sourceStamp{font-size:11px}}

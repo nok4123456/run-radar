@@ -26,7 +26,7 @@ function reason(error){
   if(['ENOTFOUND','EAI_AGAIN'].includes(error?.cause?.code))return '無法解析網址'
   if(/CERT|TLS/.test(error?.cause?.code))return '網站憑證或加密連線錯誤'
   return ({
-    'fetch failed':'無法連線','Unexpected page length':'回應大小異常','Empty feed':'未讀到預期賽事',
+    'Waiting room':'報名平台排隊中','fetch failed':'無法連線','Unexpected page length':'回應大小異常','Empty feed':'未讀到預期賽事',
     'Unknown page':'賽名或報名表格式不符','Date missing':'搵唔到預期日期','Japan date':'無法辨識日本日期',
     'Run Japan dates':'報名期間格式改變','No 10K':'未見 10K 組別','Unknown form':'未能確認表格狀態',
     'Ambiguous group status':'額滿訊息未能配對組別','Run Japan format':'賽曆格式改變',

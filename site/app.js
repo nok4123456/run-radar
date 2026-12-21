@@ -11,7 +11,7 @@ const done=r=>['已額滿','已截止','已完結','取消'].includes(status(r))
 const when=(t,r)=>!t?'待公布':t.length===10?t+'（鐘點未公布）':isoAt(instant(t,r)).replace('T',' ')+(offset(r)===9?' 香港 ／ '+t.replace('T',' ')+' 當地':'')
 const hkDate=(t,r)=>t.length===10?t:isoAt(instant(t,r)).slice(0,10)
 const gap=r=>r.end?Math.round((Date.parse(hkDate(r.end,r))-Date.parse(today()))/86400000):Infinity
-const soon=r=>!r.failed&&!done(r)&&r.date&&gap(r)>=0&&gap(r)<=14
+const soon=r=>withinPeriod(r)&&r.date&&gap(r)>=0&&gap(r)<=14
 const badge=r=>`<span class="badge ${done(r)?'':soon(r)?'warm':status(r)==='報名期內'?'good':'cold'}">${status(r)}</span>`
 const dayLabel=d=>d?'星期'+'日一二三四五六'[new Date(d).getUTCDay()]:''
 const title=r=>esc(r.name)+(r.group?' <small>· '+esc(r.group)+'</small>':'')
@@ -29,24 +29,62 @@ const timeLabel=r=>r.limit?pace(r)+' / km':r.suggest?'大會建議時間':''
 function deadline(r){
   if(r.watchMonth)return '上屆 '+Number(r.watchMonth.slice(-2))+' 月 · 今年未公布'
   if(!r.date)return r.notice?'新公告待核實':'追蹤下一屆'
-  if(status(r)==='已額滿')return '名額已滿'
+  if(status(r)==='已額滿')return r.end?'原定 '+md(r.end)+' 截止':'名額已滿'
   if(status(r)==='已截止'&&!r.end)return '已停止報名'
-  if(status(r)==='已截止'&&r.end)return r.end.slice(0,10).replaceAll('-','/')+' 截止'
   if(status(r)==='即將開放')return md(hkDate(r.begin,r))+' 開放'
-  if(r.failed)return '來源更新失敗'
-  if(r.notice&&!r.end)return '詳情見公告'
-  if(r.state==='listed'&&!r.end)return '賽曆顯示報名中'
-  if(r.list&&!r.end)return '賽曆未列截止日'
-  if(!r.end)return r.method||'截止日期待核實'
-  const g=gap(r)
-  return md(hkDate(r.end,r))+' 截止'+(done(r)||g>60?'':g===0?' · 今日':g>0?' · 餘 '+g+' 日':'')
+  if(!r.entry?.conflict&&r.entry?.kind==='series')return r.end?'系列 '+md(r.end)+' 截止':'單站期限未公布'
+  if(r.end){
+    const hk=r.end.length===10?r.end:isoAt(instant(r.end,r))
+    const text=hk.slice(0,10).replaceAll('-','/')+(hk.length>10?' '+hk.slice(11):'')
+    const prefix=r.entry?.conflict?'待核實 ':r.entry?.kind==='tentative'?'暫定 ':''
+    return prefix+text+(prefix?'':' 截止')
+  }
+  if(r.entry?.cap||r.method==='額滿即止')return '額滿即止'
+  if(r.entry?.kind==='form')return '未確認組別餘額'
+  if(r.notice)return '見分站公告'
+  if(r.failed)return '上次資料 · 待核實'
+  if(r.state==='listed')return '未確認組別餘額'
+  if(r.entry?.kind==='open')return '截止日未公布'
+  return '報名期限待核實'
+}
+function evidence(r){
+  const v=r.entry
+  if(!r.date)return ''
+  const label=v?.label||(r.proof&&r.end?'大會公告':r.list?'公開賽曆':r.form?'報名表':'大會資料')
+  const time=v?.at||r.checked
+  if(v?.conflict)return '日期有變 · 待核實'
+  return (staleEntry(r)?'上次 · ':'')+label+(time?' · '+md(isoAt(time)):'')
+}
+function entrySummary(r){
+  const v=r.entry
+  if(!r.date)return ''
+  const whenChecked=v?.at||r.checked
+  const last=staleEntry(r)||!whenChecked
+  const label=v?.label||(r.list?'賽曆':'大會資料')
+  const details={
+    open:'已見大會或平台報名資料，可能提早額滿。',
+    series:'報名平台列有此站及組別。系列期限唔等同單站截止日，請先確認所選組別。',
+    tentative:'大會只公布暫定截止日，實際截止同餘額待核實。',
+    partial:'同一距離有部分組別已停止報名，請核對個人或隊制。',
+    form:'報名入口可開，未確認所選組別仲有位。',
+    deadline:'已見報名期限，餘額待核實。',
+    full:'所選組別已額滿，原定截止日不再適用。',
+    closed:'報名已截止。'
+  }
+  const message=v?.conflict?'新資料同上次報名紀錄嘅日期唔一致，現列出新資料，請向大會確認。':status(r)==='已截止'?'報名已截止。':status(r)==='已額滿'?details.full:details[v?.kind]||
+    (r.state==='listed'?'賽曆列為報名中，未能確認組別餘額。':r.list?'尚未從報名平台確認組別狀態。':'餘額以大會為準。')
+  return '<section class="entryBox"><b>'+esc(label)+'</b> · '+esc(whenChecked?(last?'上次核對 ':'核對於 ')+stamp(whenChecked):'未有核對時間')+
+    '<p>'+esc((last&&!v?.conflict?'沿用上次資料，請重查。':'')+message)+'</p>'+
+    (v?.cap&&r.end?'<p>名額有限，額滿即止。</p>':'')+
+    (v?.kind==='open'&&r.end&&!v.end?'<p>截止時間取自賽曆，請向大會確認。</p>':'')+
+    (v?link(v.url,'查看核對來源'):'')+'</section>'
 }
 function row(r){
   return `<article class="row"><div class="day"><b>${md(r.date)||(r.watchMonth?Number(r.watchMonth.slice(-2))+'月':'待定')}</b>${dayLabel(r.date)||(r.watchMonth?'上屆':'2027')}</div>
   <div><h3><button data-open="${esc(r.id)}">${title(r)}</button></h3>
   <div class="meta"><span class="pin">${icon('pin',14)}${esc(r.region)} · ${esc(r.place)}</span>${tags(r)}</div></div>
   <div class="limit">${r.limit?'<b>'+r.limit+' 分鐘</b>':r.suggest?'<b>建議 '+r.suggest+' 分</b>':'時限待核實'}<small>${timeLabel(r)|| (r.list?'賽曆資料':'查看大會資料')}</small></div>
-  <div class="end">${badge(r)}<small>${esc(deadline(r))}</small></div>
+  <div class="end">${badge(r)}<small>${esc(deadline(r))}</small>${r.date?'<small class="sourceStamp">'+esc(evidence(r))+'</small>':''}</div>
   ${book(r)}<span class="go">${icon('right',17)}</span></article>`
 }
 function matches(r){
@@ -120,7 +158,8 @@ function calendar(all){
   const [y,m]=month.split('-').map(Number),days=new Date(y,m,0).getDate(),pad=n=>String(n).padStart(2,'0')
   const events=[]
   for(const r of all){
-    const list=mode==='比賽日'?[['比賽',r.date]]:[['開放',r.begin],['截止',r.end],...(r.steps||[])]
+    const last=staleEntry(r)&&!r.entry?.conflict?'上次資料 · ':''
+    const list=mode==='比賽日'?[['比賽',r.date]]:[[last+(r.entry?.conflict?'開放待核實':'開放'),r.begin],[last+cutoffLabel(r),r.end],...(r.steps||[])]
     for(const [what,t] of list)if(t){
       const d=t.length===10?t:isoAt(instant(t,r)).slice(0,10)
       if(d.startsWith(month)&&(!chosen||d===chosen))events.push({r,d,what})
@@ -135,7 +174,7 @@ function calendar(all){
   return `<div class="bar"><div class="switch"><button data-move="-1" aria-label="上一月">‹</button><b>${y} 年 ${m} 月</b><button data-move="1" aria-label="下一月">›</button></div><div class="switch">${['比賽日','報名日'].map(t=>`<button data-mode="${t}" class="${mode===t?'sel':''}">${t}</button>`).join('')}</div></div>
     <div class="panel week">${Array.from('日一二三四五六',x=>'<strong>'+x+'</strong>').join('')+cells.join('')}</div>
     <div class="bar"><h2>${chosen||'本月'} · ${mode}</h2>${chosen?'<button data-day="">顯示全月</button>':''}</div>
-    <div class="panel">${events.map(({r,d,what})=>`<div class="item">${md(d)} · ${what}　<button data-open="${esc(r.id)}">${title(r)} · ${km(r)}</button></div>`).join('')||'<p class="empty">本月未有符合條件嘅日期。</p>'}</div>`+(!chosen&&mode==='比賽日'?watchPanel(all,month):'')
+    <div class="panel">${events.map(({r,d,what})=>`<div class="item">${md(d)} · ${esc(what)}　<button data-open="${esc(r.id)}">${title(r)} · ${km(r)}</button></div>`).join('')||'<p class="empty">本月未有符合條件嘅日期。</p>'}</div>`+(!chosen&&mode==='比賽日'?watchPanel(all,month):'')
 }
 function raceHistory(r){
   const events=data.log.filter(e=>e.id===r.id)
@@ -147,8 +186,8 @@ function sourceHealth(){
   if(!audit?.runs?.length)return back+'<p class="empty">呢份舊快照未有來源紀錄。</p>'
   const {sources,runs}=audit
   const broken=sources.filter(s=>s.problem),priority=broken.filter(s=>s.streak>=3)
-  const unknown=races.filter(r=>r.date&&r.date>=today()&&!r.failed&&!r.end&&!done(r)&&r.state!=='postpone')
-  const stale=races.filter(r=>r.failed&&r.date>=today())
+  const unknown=races.filter(r=>r.date&&r.date>=today()&&!r.failed&&!r.entry?.stale&&!r.end&&!done(r)&&r.state!=='postpone')
+  const stale=races.filter(r=>(r.failed||r.entry?.stale)&&r.date>=today())
   const stampOr=t=>t?stamp(t):'未有紀錄'
   function source(s){
     const state=s.streak>=3?'優先跟進':s.problem?'要檢查':'正常'
@@ -193,7 +232,7 @@ function show(heading,body,actions=''){
   modal.showModal();modal.scrollTop=0;$('#close').focus()
 }
 function prefs(){
-  const fields={month:[defaults.month,...months],style:[defaults.style,'休閒','競技','慈善','主題','娛樂','越野'],terrain:[defaults.terrain,'非越野類','越野'],cut:[defaults.cut,'90 分鐘或以上','100 分鐘或以上','120 分鐘或以上','150 分鐘或以上'],stage:[defaults.stage,'未截止','報名期內','額滿即止','即將開放','賽曆登記期','待核實','待公布','已截止','已額滿','已完結']}
+  const fields={month:[defaults.month,...months],style:[defaults.style,'休閒','競技','慈善','主題','娛樂','越野'],terrain:[defaults.terrain,'非越野類','越野'],cut:[defaults.cut,'90 分鐘或以上','100 分鐘或以上','120 分鐘或以上','150 分鐘或以上'],stage:[defaults.stage,'未截止','報名期內','上次報名中','日期未截止','部分開放','表格可開','上次表格可開','分站待核實','暫定截止','額滿即止','即將開放','賽曆登記期','待核實','待公布','已截止','已額滿','已完結']}
   const labels=['比賽月份','賽事性質','路面分類','完賽時限','報名狀態']
   show('篩選賽事',`<form id="prefs"><div class="grid">${Object.keys(fields).map((k,i)=>`<label class="field">${labels[i]}<select name="${k}">${select(fields[k],f[k])}</select></label>`).join('')}
   <label class="field">預計 10K 分鐘<input type="number" name="target" value="${esc(f.target)}" min="20" max="600" placeholder="例如 120"></label></div>
@@ -206,14 +245,14 @@ function detail(r){
   const historyText=r.heat||r.last||'未有可靠嘅往屆組別額滿時間或抽籤數據。'
   show(title(r),`<div class="tags">${badge(r)}${tags(r)}</div>
     <p>${esc(r.original||'')} ${esc(r.region)} · ${esc(r.place)}</p>
-    ${r.failed||old(r.checked)?'<p class="badge warm">未能取得最新資料，請到大會網站確認。</p>':''}
+    ${entrySummary(r)}
     ${r.watchMonth?'<p>只供參考 · 距離與月份來自往屆，唔代表 2027 年已定賽期。</p>':''}
     ${r.notice?'<p>'+esc(r.notice)+'</p>':''}
     <div class="facts">
     ${fact('比賽日期',r.date?r.date+' '+dayLabel(r.date)+' '+(r.start?r.start+' 當地':''):'待公布')}
     ${fact('報名方式',r.method||'見報名頁')}
     ${r.begin?fact('開放',when(r.begin,r)):''}
-    ${fact('截止',r.end?when(r.end,r):done(r)?status(r):r.method==='額滿即止'?'額滿即止':'未公布或待核實')}
+    ${fact(r.end?cutoffLabel(r):'截止',r.end?when(r.end,r):done(r)?status(r):r.entry?.cap||r.method==='額滿即止'?'額滿即止':'未公布或待核實')}
     ${(r.steps||[]).map(([k,v])=>fact(k,when(v,r))).join('')}
     ${fact('費用',r.fee||'見報名頁')+fact('完賽時限',cutoff)}
     </div>
@@ -223,8 +262,8 @@ function detail(r){
     ${r.note?'<p>'+esc(r.note)+'</p>':''}${link(r.map,'路線及詳情')}
     ${r.region!=='香港'?'<h3>旅跑安排</h3><p>'+esc(r.travel||'出發前請向主辦方核對海外報名渠道、付款方式、當地收件要求及最遲領包時間。')+'</p>':''}
     <h3>搶手程度與紀錄</h3><p>${esc(historyText)}</p>${link(r.proof,r.watchMonth||r.last||r.heat?'往屆來源':'截止公告')}${raceHistory(r)}
-    <h3>資料來源</h3><p>${r.checked?'上次讀取 '+stamp(r.checked):'待核實'} · 香港時間</p>
-    <p>${r.list?'此組別按公開賽曆收錄，截止及餘額請向主辦方確認。':'報名期內仍有機會提早額滿。日期如無鐘點，請提前報名。'}</p>
+    <h3>資料來源</h3><p>時間以香港時間顯示。未列鐘點請提前報名。</p>
+
     ${link(r.url,r.list?'賽事資料':'大會資料')}${link(r.list,r.list===r.second?'起跑線賽曆':'賽曆來源')}${r.list!==r.second?link(r.second,'起跑線核對'):''}
     <p id="shareMsg" role="status"></p>`,
     book(r)+`<button class="share" data-share="${esc(r.id)}">${icon('share')}分享</button>`+link(r.form||r.apply||r.url,done(r)||!r.date?'查看來源':r.form||r.apply?'查看報名':'賽事詳情','primary'))
@@ -236,6 +275,13 @@ function syncHash(){
     view='health';render();window.scrollTo(0,0);return
   }
   if(!id&&view==='health'&&!modal.open){view='log';render();return}
+  if(id==='hk-deadlines'){
+    f={...defaults,target:f.target};chosen=''
+    for(const k of ['search','region','dist'])$('#'+k).value=''
+    view='list';tab='香港';order='最快截止';max=100;render();historyReplace()
+    requestAnimationFrame(()=>$('#content .bar')?.scrollIntoView({block:'start'}))
+    return
+  }
   if(/^hk-(0[1-9]|1[0-2])$/.test(id)){
     tab='香港';view='list';f={...defaults,month:'2027-'+id.slice(3)};month=f.month;render();historyReplace();return
   }
@@ -282,7 +328,7 @@ document.addEventListener('click',e=>{
   if(b.id==='close'){closeModal();return}
   if(b.id==='pace'||b.id==='filter'){if(location.hash)historyReplace();prefs();return}
   if(b.id==='about'){
-    show('資料來源與限制',`<p>賽事資料按組別整理，優先採用大會資料及報名表。香港另參考 ${link('https://www.startline.hk/2027','起跑線')} 同 ${link('https://fitz.hk/hksports-timetable/','Fitz')}，台灣參考 ${link('https://running.biji.co/index.php?q=competition','運動筆記')}，日本參考 ${link('https://runjapan.jp/','Run Japan')} 嘅首頁及地區賽曆。澳門及韓國目前追蹤指定大會。</p><p>推薦排序優先考慮 10K、休閒、香港及較寬鬆嘅時限。組別分類屬編輯判斷。未標越野嘅賽事亦可能有斜路。</p><p>每日檢查部分公開頁面，並非實時庫存。「賽曆登記期」按平台日期或公開報名狀態顯示。「未截止」只顯示有登記期或正在接受報名證據嘅項目，未必仲有位。未能核實嘅名額、時間及路線請向大會查詢。往屆熱度只供參考。</p><p>收藏同設定只喺本機保留。本站唔會代辦報名或收取費用。</p>`);return
+    show('資料來源與限制',`<p>賽事資料按組別整理，優先採用大會資料及報名表。香港另參考 ${link('https://www.startline.hk/2027','起跑線')} 同 ${link('https://fitz.hk/hksports-timetable/','Fitz')}，台灣參考 ${link('https://running.biji.co/index.php?q=competition','運動筆記')}，日本參考 ${link('https://runjapan.jp/','Run Japan')} 嘅首頁及地區賽曆。澳門及韓國目前追蹤指定大會。</p><p>推薦排序優先考慮 10K、休閒、香港及較寬鬆嘅時限。組別分類屬編輯判斷。未標越野嘅賽事亦可能有斜路。</p><p>每日檢查部分公開頁面，並非實時庫存。「賽曆登記期」按平台日期或公開報名狀態顯示。「未截止」只收錄有明確期限或報名證據嘅項目。暫定日期、只見入口同沿用舊資料嘅項目都會分開標記。未能核實嘅名額、時間及路線請向大會查詢。往屆熱度只供參考。</p><p>收藏同設定只喺本機保留。本站唔會代辦報名或收取費用。</p>`);return
   }
   if(d.view||['home','saved'].includes(b.id)){
     if(view==='health'){view='log';historyReplace();window.scrollTo(0,0)}

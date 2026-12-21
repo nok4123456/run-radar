@@ -14,13 +14,14 @@ function verify(data){
   }
   return data
 }
-function changes(old,r,at){
+function changes(old,r,at,previousAt){
   if(!old)return ['新增']
   const diff=[]
   if(old.failed!==r.failed&&r.failed)diff.push('來源未能核實，保留上次資料')
   if(old.failed&&!r.failed)diff.push('恢復核實')
-  if(!r.failed&&old.checked){
-    const from=status({...old,failed:false},Date.parse(old.checked)),to=status(r,Date.parse(at))
+  if(old.entry?.stale!==r.entry?.stale&&old.entry&&r.entry)diff.push(r.entry.stale?'沿用上次報名資料':'報名資料恢復核實')
+  if(old.checked){
+    const from=status(old,Date.parse(previousAt||old.checked)),to=status(r,Date.parse(at))
     if(from!==to)diff.push((from==='已額滿'&&to==='報名期內'?'重開 · ':'')+from+' → '+to)
   }
   for(const [k,label] of Object.entries({date:'賽日',begin:'開放',end:'截止',fee:'費用',route:'路線',notice:'公告',limit:'時限'})){
@@ -37,17 +38,17 @@ function merge(previous,batch,at,issues=[]){
   const log=[...(previous?.log||[])]
   for(const r of batch){
     const prior=all.get(r.id)
-    const diff=changes(prior,r,at)
+    const diff=changes(prior,r,at,previous?.asOf)
     if(diff.length)log.unshift({id:r.id,at,diff,from:prior?.checked||null})
     all.set(r.id,r)
   }
   const result={version:1,asOf:at,issues,races:[...all.values()],log}
   return verify(result)
 }
-async function download(url){
+async function download(url,direct=false){
   for(let attempt=0;attempt<2;attempt++){
     try{
-      const response=await fetch(url,{signal:AbortSignal.timeout(10000),headers:{'User-Agent':'RunRadar/1.1 (public race calendar, daily check)'}})
+      const response=await fetch(url,{redirect:direct?'error':'follow',signal:AbortSignal.timeout(10000),headers:{'User-Agent':'RunRadar/1.1 (public race calendar, daily check)'}})
       if(!response.ok)throw Error(String(response.status))
       if(Number(response.headers.get('content-length'))>10000000)throw Error('Unexpected page length')
       const s=await response.text()
@@ -61,9 +62,10 @@ async function download(url){
 }
 function fetcher(){
   const cache=new Map()
-  return url=>{
-    if(!cache.has(url))cache.set(url,download(url))
-    return cache.get(url)
+  return (url,direct=false)=>{
+    const key=(direct?'direct:':'')+url
+    if(!cache.has(key))cache.set(key,download(url,direct))
+    return cache.get(key)
   }
 }
 function validDates(r){
@@ -128,6 +130,7 @@ async function update(previous,get=fetcher(),at=new Date().toISOString()){
     for(const r of prior.values()) if(!r.id.startsWith('sl-')&&r.id!=='walk-5'&&r.list===url&&!seen.has(r.id)&&r.date>=isoAt(at).slice(0,10)&&!specs.some(x=>x.id===r.id))batch.push({...r,failed:true})
   }
   await require('./hongkong').supplement(batch,prior,get,at,issues,audit)
+  await require('./entry').enrichEntries(batch,prior,get,at,audit)
   for(let i=batch.length-1;i>=0;i--){
     const row=batch[i],old=prior.get(row.id)
     if(!validDates(row)){
@@ -136,7 +139,7 @@ async function update(previous,get=fetcher(),at=new Date().toISOString()){
       else batch.splice(i,1)
       continue
     }
-    if(row.failed||!row.list||!old||old.date!==row.date||row.state==='closed'||row.state==='full')continue
+    if(row.entry?.at===at||row.failed||!row.list||!old||old.date!==row.date||row.state==='closed'||row.state==='full')continue
     const lostEnd=old.end&&!row.end&&!row.notice
     const lostStatus=['full','closed'].includes(old.state)&&!row.state
     if(lostEnd||lostStatus){

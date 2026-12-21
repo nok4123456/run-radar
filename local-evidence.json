@@ -1,0 +1,1100 @@
+{
+  "hk-2027-d3d3LnBsYW4ub3JnLmhrL3poLyVFNiU4NCU5QiVFNSVBNSVCMyVFNSVBRCVBOSVFOCVCNSVCNyVFOCVCNyU5MS8-10": {
+    "date": "2027-03-14",
+    "km": 10,
+    "entry": {
+      "kind": "open",
+      "end": "2027-01-22T23:59",
+      "at": "2026-12-21T16:25:50.000Z",
+      "label": "大會專頁",
+      "url": "https://runforgirls.plan.org.hk/zh-hant/runforgirls"
+    }
+  },
+  "sl-global-6k-for-water-hong-kong-2027-6": {
+    "date": "2027-01-10",
+    "km": 6,
+    "entry": {
+      "kind": "closed",
+      "end": "2026-12-15",
+      "at": "2026-12-21T16:19:00.000Z",
+      "label": "起跑線",
+      "url": "https://www.startline.hk/events/global-6k-for-water-hong-kong-2027"
+    }
+  },
+  "chest": {
+    "date": "2027-01-31",
+    "km": 10,
+    "entry": {
+      "kind": "full",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://www.ccshkpgochallenge.com/zh-hant/form/enrolment-form",
+      "label": "大會報名表"
+    }
+  },
+  "chest-21.0975": {
+    "date": "2027-01-31",
+    "km": 21.0975,
+    "entry": {
+      "kind": "full",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://www.ccshkpgochallenge.com/zh-hant/form/enrolment-form",
+      "label": "大會報名表"
+    }
+  },
+  "hk-2027-aGlrZS5ncmVlbnBvd2VyLm9yZy5oay8-10": {
+    "date": "2027-01-30",
+    "km": 10,
+    "entry": {
+      "kind": "form",
+      "begin": "2026-10-08T10:00",
+      "cap": true,
+      "label": "綠色力量",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://hike.greenpower.org.hk/enrollment-method"
+    }
+  },
+  "hk-2027-cnVuZGFldmVudHMuY29tL2JsYWNrLXRvcnRvaXNlLXRvd24v-10": {
+    "date": "2027-01-31",
+    "km": 10,
+    "entry": {
+      "kind": "series",
+      "seriesEnd": "2027-02-26T12:00",
+      "label": "RaceResults",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://raceresults.com.hk/event/474"
+    }
+  },
+  "hk-2027-cnVuZGFldmVudHMuY29tL3RpZ2VyLWxlYXAtMjAyNS8-10": {
+    "date": "2027-02-14",
+    "km": 10,
+    "entry": {
+      "kind": "series",
+      "seriesEnd": "2027-02-26T12:00",
+      "label": "RaceResults",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://raceresults.com.hk/event/474"
+    }
+  },
+  "hk-2027-d3d3LmhrbWFyYXRob25wcm8uY29tLw-10": {
+    "date": "2027-03-07",
+    "km": 10,
+    "entry": {
+      "kind": "open",
+      "end": "2027-02-12",
+      "cap": true,
+      "label": "Jotform",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://www.jotform.com/263483911016455"
+    }
+  },
+  "hk-2027-d3d3LmpvdGZvcm0uY29tL3RlcnJheGhrL2thaXRha2RydW4tMjAyNw-10": {
+    "date": "2027-01-10",
+    "km": 10,
+    "entry": {
+      "kind": "form",
+      "label": "Jotform",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://www.jotform.com/terraxhk/kaitakdrun-2027"
+    }
+  },
+  "hk-2027-d3d3LmpvdGZvcm0uY29tL3RlcnJheGhrL2thaXRha2RydW4tMjAyNw-5": {
+    "date": "2027-01-10",
+    "km": 5,
+    "entry": {
+      "kind": "form",
+      "label": "Jotform",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://www.jotform.com/terraxhk/kaitakdrun-2027"
+    }
+  },
+  "hk-2027-d3d3LndpbGR0cmVraGsuY29tL2hvbWUtJUU0JUI4JUJCJUU5JUEwJTgx-11": {
+    "date": "2027-02-08",
+    "km": 11,
+    "entry": {
+      "kind": "open",
+      "label": "Wildtrek",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://www.wildtrekhk.com/protrek-cny-goat-tour-%E7%BE%8A%E5%88%9D%E4%B8%89%E8%B6%8A%E9%87%8E%E8%B3%BD"
+    }
+  },
+  "hk-2027-d3d3LnRyYWlscHVsc2UtaGsuY29tL2dvYXQyZ2V0aGVy-5": {
+    "date": "2027-02-08",
+    "km": 5,
+    "entry": {
+      "kind": "open",
+      "end": "2027-01-04",
+      "cap": true,
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://www.trailpulse-hk.com/goat2gether",
+      "label": "大會公告"
+    }
+  },
+  "hk-2027-YXZvaGsub3JnL2luZGV4LnBocC9jY21fcmFjZWluZm8v-21.0975": {
+    "date": "2027-02-21",
+    "km": 21.0975,
+    "entry": {
+      "kind": "open",
+      "label": "AVOHK",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://avohk.org/index.php/ccm_raceentry/"
+    }
+  },
+  "hk-2027-YXZvaGsub3JnL2luZGV4LnBocC9jY21fcmFjZWluZm8v-42.195": {
+    "date": "2027-02-21",
+    "km": 42.195,
+    "entry": {
+      "kind": "open",
+      "label": "AVOHK",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://avohk.org/index.php/ccm_raceentry/"
+    }
+  },
+  "joyful": {
+    "date": "2027-02-28",
+    "km": 10,
+    "entry": {
+      "kind": "open",
+      "end": "2027-01-24",
+      "cap": true,
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://www.jmhf.org/joyfulcharityrun2027",
+      "label": "大會公告"
+    }
+  },
+  "kai": {
+    "date": "2027-02-21",
+    "km": 10,
+    "entry": {
+      "kind": "form",
+      "cap": true,
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://kaitakrun.sportsoho.com/form/enrolment-form",
+      "label": "大會報名表"
+    }
+  },
+  "kai-challenge": {
+    "date": "2027-02-21",
+    "km": 10,
+    "entry": {
+      "kind": "form",
+      "cap": true,
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://kaitakrun.sportsoho.com/form/enrolment-form",
+      "label": "大會報名表"
+    }
+  },
+  "love": {
+    "date": "2027-01-31",
+    "km": 10,
+    "entry": {
+      "kind": "open",
+      "end": "2026-12-31",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://runwithlove.org.hk/zh-hant/registration/",
+      "label": "大會報名表"
+    }
+  },
+  "love-5": {
+    "date": "2027-01-31",
+    "km": 5,
+    "entry": {
+      "kind": "open",
+      "end": "2026-12-31",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://runwithlove.org.hk/zh-hant/registration/",
+      "label": "大會報名表"
+    }
+  },
+  "pok": {
+    "date": "2027-02-14",
+    "km": 10,
+    "entry": {
+      "kind": "full",
+      "end": "2027-01-03",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://pokoirun.hk/zh-hant/form/enrolment-form",
+      "label": "大會報名表"
+    }
+  },
+  "samaritan": {
+    "date": "2027-03-21",
+    "km": 10,
+    "entry": {
+      "kind": "open",
+      "cap": true,
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://runforlife2027.sportsoho.com/zh-hant/form/enrolment-form",
+      "label": "大會報名表"
+    }
+  },
+  "street": {
+    "date": "2027-02-14",
+    "km": 10,
+    "entry": {
+      "kind": "open",
+      "end": "2027-01-14T23:59",
+      "begin": "2026-11-19T12:00",
+      "label": "WeRun",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://werun.hk/race/HKS27-NR"
+    }
+  },
+  "street-5": {
+    "date": "2027-02-14",
+    "km": 5,
+    "entry": {
+      "kind": "open",
+      "end": "2027-01-14T23:59",
+      "begin": "2026-11-19T12:00",
+      "label": "WeRun",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://werun.hk/race/HKS27-NR"
+    }
+  },
+  "tw-13002-10": {
+    "date": "2027-04-10",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-03-21T06:00",
+      "end": "2027-02-14T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13024-10.5": {
+    "date": "2027-03-28",
+    "km": 10.5,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-10-01T00:00",
+      "end": "2026-12-31T22:00",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13029-10": {
+    "date": "2027-01-10",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-08-08T12:00",
+      "end": "2026-11-15T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13033-9": {
+    "date": "2027-01-09",
+    "km": 9,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-05-01T09:00",
+      "end": "2026-10-31T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13053-10": {
+    "date": "2027-01-01",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-08-14T17:00",
+      "end": "2026-11-21T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13070-10": {
+    "date": "2027-02-14",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-07-10T10:00",
+      "end": "2026-12-31T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13072-10": {
+    "date": "2027-01-23",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-05-29T00:00",
+      "end": "2026-12-23T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13107-10.5": {
+    "date": "2027-03-28",
+    "km": 10.5,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-10-01T17:00",
+      "end": "2027-01-17T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13111-10": {
+    "date": "2027-03-14",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-10-18T08:00",
+      "end": "2026-12-20T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13123-10": {
+    "date": "2027-02-28",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-09-22T18:00",
+      "end": "2027-01-31T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13137-10": {
+    "date": "2027-04-18",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-10-01T11:00",
+      "end": "2026-12-31T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13143-10": {
+    "date": "2027-03-14",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-10-01T11:00",
+      "end": "2026-12-31T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13157-10": {
+    "date": "2027-01-10",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-09-15T11:00",
+      "end": "2026-10-25T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13162-10": {
+    "date": "2027-02-21",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-08-28T15:30",
+      "end": "2027-01-21T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13172-11": {
+    "date": "2027-03-13",
+    "km": 11,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-09-21T11:00",
+      "end": "2027-01-10T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13173-11": {
+    "date": "2027-02-27",
+    "km": 11,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-10-01T13:00",
+      "end": "2026-12-31T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13182-10.5": {
+    "date": "2027-01-03",
+    "km": 10.5,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-09-22T00:00",
+      "end": "2026-10-15T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13183-10": {
+    "date": "2027-01-17",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-09-17T00:00",
+      "end": "2026-10-15T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13184-10": {
+    "date": "2027-04-10",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-12-03T17:00",
+      "end": "2027-01-19T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13189-10": {
+    "date": "2027-03-07",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-10-01T11:00",
+      "end": "2027-01-15T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13192-10": {
+    "date": "2027-04-17",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-11-24T12:00",
+      "end": "2027-02-19T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13194-9.5": {
+    "date": "2027-03-21",
+    "km": 9.5,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-10-08T11:00",
+      "end": "2027-02-27T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13197-10": {
+    "date": "2027-02-27",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-08-15T12:00",
+      "end": "2026-12-31T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13198-10": {
+    "date": "2027-03-21",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-10-15T12:00",
+      "end": "2026-10-30T12:00",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13208-10": {
+    "date": "2027-05-23",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-12-15T11:00",
+      "end": "2027-03-31T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13209-10": {
+    "date": "2027-02-21",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-07-01T00:00",
+      "end": "2027-01-21T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13211-10": {
+    "date": "2027-03-28",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-11-06T14:00",
+      "end": "2027-02-15T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13212-11": {
+    "date": "2027-03-28",
+    "km": 11,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-10-30T14:00",
+      "end": "2027-01-24T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13213-10": {
+    "date": "2027-04-11",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-10-30T17:00",
+      "end": "2027-03-12T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13214-11": {
+    "date": "2027-04-10",
+    "km": 11,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-11-02T11:00",
+      "end": "2026-12-23T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13217-8": {
+    "date": "2027-03-07",
+    "km": 8,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-11-18T19:00",
+      "end": "2027-02-10T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13228-11": {
+    "date": "2027-05-22",
+    "km": 11,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-11-12T11:00",
+      "end": "2027-04-15T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13229-10": {
+    "date": "2027-03-28",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-09-21T13:00",
+      "end": "2027-01-29T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13230-10": {
+    "date": "2027-03-07",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-11-17T00:00",
+      "end": "2026-12-23T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13252-10": {
+    "date": "2027-01-16",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-07-06T18:00",
+      "end": "2026-10-30T17:00",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13253-10": {
+    "date": "2027-02-27",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-09-10T12:00",
+      "end": "2026-09-30T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13255-10": {
+    "date": "2027-04-11",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-11-10T16:00",
+      "end": "2027-02-25T17:00",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13278-10": {
+    "date": "2027-05-23",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-11-27T11:00",
+      "end": "2027-04-23T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13279-11": {
+    "date": "2027-03-01",
+    "km": 11,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-12-01T12:00",
+      "end": "2027-01-03T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13280-10": {
+    "date": "2027-05-02",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-12-16T12:00",
+      "end": "2027-03-23T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13282-8.5": {
+    "date": "2027-04-25",
+    "km": 8.5,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-12-01T10:00",
+      "end": "2027-01-31T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13283-10": {
+    "date": "2027-01-23",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-09-04T12:00",
+      "end": "2026-11-20T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13294-10": {
+    "date": "2027-03-21",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-12-10T00:00",
+      "end": "2027-01-14T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13295-10": {
+    "date": "2027-04-11",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-12-11T00:00",
+      "end": "2027-01-14T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13296-10": {
+    "date": "2027-05-09",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-12-11T00:00",
+      "end": "2027-03-31T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13298-10.5": {
+    "date": "2027-04-11",
+    "km": 10.5,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-11-01T09:00",
+      "end": "2027-01-31T17:00",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13301-10": {
+    "date": "2027-04-25",
+    "km": 10,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-12-17T00:00",
+      "end": "2027-01-20T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "tw-13304-10.6": {
+    "date": "2027-03-13",
+    "km": 10.6,
+    "entry": {
+      "kind": "deadline",
+      "at": "2026-12-21T16:32:19.241Z",
+      "begin": "2026-12-18T00:00",
+      "end": "2027-02-20T23:59",
+      "url": "https://running.biji.co/index.php?q=competition",
+      "label": "運動筆記"
+    }
+  },
+  "sl-altra-battle-of-cloudy-hill-2027-15": {
+    "date": "2027-05-16",
+    "km": 15,
+    "entry": {
+      "kind": "series",
+      "seriesEnd": "2027-05-13T23:59",
+      "end": "2027-05-13T23:59",
+      "label": "RaceResults",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://raceresults.com.hk/event/497"
+    }
+  },
+  "sl-altra-battle-of-tung-yeung-shan-2027-15": {
+    "date": "2027-04-25",
+    "km": 15,
+    "entry": {
+      "kind": "series",
+      "seriesEnd": "2027-05-13T23:59",
+      "label": "RaceResults",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://raceresults.com.hk/event/497"
+    }
+  },
+  "sl-fat-choi-run-2027-6.5": {
+    "date": "2027-02-08",
+    "km": 6.5,
+    "entry": {
+      "kind": "open",
+      "begin": "2026-11-16",
+      "end": "2026-12-31",
+      "cap": true,
+      "label": "Joymiles",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://joymiles.hk/product/46fcr/"
+    }
+  },
+  "sl-four-trails-mini-hong-kong-trail-2027-16.4": {
+    "date": "2027-01-31",
+    "km": 16.4,
+    "entry": {
+      "kind": "tentative",
+      "end": "2027-01-24",
+      "label": "迷你四徑",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://www.fourtrailsmini.com/zh/%e6%9c%89%e9%97%9c%e5%8f%83%e8%b3%bd/%e5%a0%b1%e5%90%8d%e8%b2%bb%e5%8f%8a%e7%8d%8e%e9%a0%85/"
+    }
+  },
+  "sl-four-trails-mini-lantau-trail-2027-23": {
+    "date": "2027-04-25",
+    "km": 23,
+    "entry": {
+      "kind": "tentative",
+      "end": "2027-04-18",
+      "label": "迷你四徑",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://www.fourtrailsmini.com/zh/%e6%9c%89%e9%97%9c%e5%8f%83%e8%b3%bd/%e5%a0%b1%e5%90%8d%e8%b2%bb%e5%8f%8a%e7%8d%8e%e9%a0%85/"
+    }
+  },
+  "sl-four-trails-mini-maclehose-trail-2027-16": {
+    "date": "2027-04-04",
+    "km": 16,
+    "entry": {
+      "kind": "tentative",
+      "end": "2027-03-28",
+      "label": "迷你四徑",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://www.fourtrailsmini.com/zh/%e6%9c%89%e9%97%9c%e5%8f%83%e8%b3%bd/%e5%a0%b1%e5%90%8d%e8%b2%bb%e5%8f%8a%e7%8d%8e%e9%a0%85/"
+    }
+  },
+  "sl-four-trails-mini-wilson-trail-2027-17.4": {
+    "date": "2027-03-06",
+    "km": 17.4,
+    "entry": {
+      "kind": "tentative",
+      "end": "2027-02-27",
+      "label": "迷你四徑",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://www.fourtrailsmini.com/zh/%e6%9c%89%e9%97%9c%e5%8f%83%e8%b3%bd/%e5%a0%b1%e5%90%8d%e8%b2%bb%e5%8f%8a%e7%8d%8e%e9%a0%85/"
+    }
+  },
+  "sl-king-of-the-hills-hong-kong-island-2027-19.4": {
+    "date": "2027-04-04",
+    "km": 19.4,
+    "entry": {
+      "kind": "series",
+      "seriesEnd": "2027-04-01T23:59",
+      "end": "2027-04-01T23:59",
+      "label": "RaceResults",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://raceresults.com.hk/event/483"
+    }
+  },
+  "sl-king-of-the-hills-hong-kong-island-2027-31.2": {
+    "date": "2027-04-04",
+    "km": 31.2,
+    "entry": {
+      "kind": "series",
+      "seriesEnd": "2027-04-01T23:59",
+      "end": "2027-04-01T23:59",
+      "label": "RaceResults",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://raceresults.com.hk/event/483"
+    }
+  },
+  "sl-king-of-the-hills-lantau-2027-14": {
+    "date": "2027-01-10",
+    "km": 14,
+    "entry": {
+      "kind": "series",
+      "seriesEnd": "2027-04-01T23:59",
+      "label": "RaceResults",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://raceresults.com.hk/event/483"
+    }
+  },
+  "sl-king-of-the-hills-lantau-2027-35": {
+    "date": "2027-01-10",
+    "km": 35,
+    "entry": {
+      "kind": "series",
+      "seriesEnd": "2027-04-01T23:59",
+      "label": "RaceResults",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://raceresults.com.hk/event/483"
+    }
+  },
+  "sl-king-of-the-hills-tai-po-2027-16.9": {
+    "date": "2027-02-14",
+    "km": 16.9,
+    "entry": {
+      "kind": "series",
+      "seriesEnd": "2027-04-01T23:59",
+      "label": "RaceResults",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://raceresults.com.hk/event/483"
+    }
+  },
+  "sl-king-of-the-hills-tai-po-2027-35": {
+    "date": "2027-02-14",
+    "km": 35,
+    "entry": {
+      "kind": "series",
+      "seriesEnd": "2027-04-01T23:59",
+      "label": "RaceResults",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://raceresults.com.hk/event/483"
+    }
+  },
+  "sl-mrra-discovery-bay-2027-11.5": {
+    "date": "2027-02-21",
+    "km": 11.5,
+    "entry": {
+      "kind": "open",
+      "end": "2027-01-31T23:59",
+      "begin": "2026-08-18T00:00",
+      "label": "WeRun",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://werun.hk/race/MRRA"
+    }
+  },
+  "sl-opanchu-usagi-run-2027-3": {
+    "date": "2027-02-14",
+    "km": 3,
+    "entry": {
+      "kind": "form",
+      "begin": "2026-12-15T12:00",
+      "cap": true,
+      "label": "Joymiles",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://joymiles.hk/opanchuusagirunhk/"
+    }
+  },
+  "sl-palooza-run-2027-6": {
+    "date": "2027-02-27",
+    "km": 6,
+    "entry": {
+      "kind": "open",
+      "label": "The Ground",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://www.theground.io/events/NjQx"
+    }
+  },
+  "sl-streetathon-inclusion-run-2027-3": {
+    "date": "2027-04-18",
+    "km": 3,
+    "entry": {
+      "kind": "open",
+      "end": "2027-03-18T23:59",
+      "begin": "2026-11-19T12:00",
+      "label": "WeRun",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://werun.hk/race/HKS27-IR"
+    }
+  },
+  "sl-streetathon-inclusion-run-2027-7": {
+    "date": "2027-04-18",
+    "km": 7,
+    "entry": {
+      "kind": "open",
+      "end": "2027-03-18T23:59",
+      "begin": "2026-11-19T12:00",
+      "label": "WeRun",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://werun.hk/race/HKS27-IR"
+    }
+  },
+  "sl-streetathon-inclusion-run-2027-elite": {
+    "date": "2027-04-18",
+    "km": 7,
+    "entry": {
+      "kind": "open",
+      "end": "2027-03-18T23:59",
+      "begin": "2026-11-19T12:00",
+      "label": "WeRun",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://werun.hk/race/HKS27-IR"
+    }
+  },
+  "sl-toypa-charity-run-2027-5": {
+    "date": "2027-02-21",
+    "km": 5,
+    "entry": {
+      "kind": "form",
+      "label": "Sportsoho",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://toypa.sportsoho.com/zh-hant/form/enrolment-form"
+    }
+  },
+  "sl-tung-yeung-shan-showdown-2027-16": {
+    "date": "2027-02-21",
+    "km": 16,
+    "entry": {
+      "kind": "open",
+      "end": "2027-02-10T23:59",
+      "label": "RaceResults",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://www.raceresults.com.hk/event/503"
+    }
+  },
+  "sl-wonders-of-tai-mo-shan-2027-9": {
+    "date": "2027-02-13",
+    "km": 9,
+    "entry": {
+      "kind": "open",
+      "end": "2027-02-10T23:59",
+      "label": "RaceResults",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://www.raceresults.com.hk/event/489"
+    }
+  },
+  "sl-world-heart-day-run-2027-10": {
+    "date": "2027-01-10",
+    "km": 10,
+    "entry": {
+      "kind": "full",
+      "label": "Sportsoho",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://worldheartdayrun.hk/zh-hant/form/enrolment-form"
+    }
+  },
+  "walk-5": {
+    "date": "2027-04-11",
+    "km": 5,
+    "entry": {
+      "kind": "form",
+      "label": "Sportsoho",
+      "at": "2026-12-21T16:32:19.241Z",
+      "url": "https://friendshipwalk.skechers.com.hk/zh-hant/form/enrolment-form"
+    }
+  }
+}

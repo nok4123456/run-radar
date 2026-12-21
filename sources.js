@@ -147,6 +147,7 @@ async function japan(html,get,known=[],warnings=[]){
 function checkRace(r,html,form=''){
   const t=plain(html), f=plain(form)
   if(!t.toLowerCase().includes(r.check.toLowerCase())||r.form&&!/報名表|參賽報名|名額已滿|截止報名/.test(f))throw Error('Unknown page')
+  if(['kai','samaritan','chest'].includes(r.series)&&/20\d\d/.test(f.slice(0,80))&&!f.slice(0,80).includes('2027'))throw Error('Unknown page')
   const value={...r}
   const extract=re=>{const m=t.match(re);if(!m)throw Error('Date missing');return m}
   if(r.kind==='watch'){
@@ -171,6 +172,7 @@ function checkRace(r,html,form=''){
     value.state=/An entry has been closed/i.test(t)?'closed':''
   }
   if(r.form){
+    value.groupVisible=new RegExp('(?:^|[^.0-9])'+r.km+'\\s*(?:公里|km)','i').test(f)
     if(r.kind==='pok'&&!/10公里/.test(f)&&!/名額已滿/.test(f))throw Error('No 10K')
     const full=r.kind==='pok'?/10公里\s*名額已滿|報名表 名額已滿/.test(f):/報名表\s*(?:活動)?名額已滿/.test(f)
     if(!full&&r.kind!=='pok'&&/名額已滿|已額滿|暫停報名/.test(f))throw Error('Ambiguous group status')
