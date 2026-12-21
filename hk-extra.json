@@ -1,0 +1,854 @@
+{
+  "checked": "2026-12-21T15:48:18.420Z",
+  "races": {
+    "streetathon-inclusion-run-2027": [
+      {
+        "km": 7,
+        "group": "挑戰組",
+        "code": "7",
+        "start": "09:00",
+        "tags": [
+          "休閒",
+          "共融"
+        ],
+        "limit": 75,
+        "fee": "HK$350",
+        "note": "非競賽組別，個人、雙人及傷健共融組。",
+        "route": "中環龍和道起終點，中西區海濱長廊（中環段）集合。",
+        "apply": "https://www.streetathon.com/tc/registration.php"
+      },
+      {
+        "km": 7,
+        "code": "elite",
+        "group": "精英組",
+        "tags": [
+          "競技",
+          "共融"
+        ],
+        "limit": 75,
+        "fee": "HK$350",
+        "start": "08:00",
+        "apply": "https://www.streetathon.com/tc/registration.php"
+      },
+      {
+        "km": 3,
+        "limit": 45,
+        "fee": "HK$298",
+        "tags": [
+          "共融"
+        ],
+        "start": "10:30",
+        "apply": "https://www.streetathon.com/tc/registration.php"
+      }
+    ],
+    "altra-battle-of-tung-yeung-shan-2027": [
+      {
+        "km": 15,
+        "start": "08:00",
+        "fee": "標準 HK$490，另加 7% 平台費"
+      }
+    ],
+    "altra-battle-of-cloudy-hill-2027": [
+      {
+        "km": 15,
+        "start": "08:00",
+        "fee": "標準 HK$490，另加 7% 平台費"
+      }
+    ],
+    "king-of-the-hills-hong-kong-island-2027": [
+      {
+        "km": 19.4
+      },
+      {
+        "km": 31.2
+      }
+    ],
+    "four-trails-mini-maclehose-trail-2027": [
+      {
+        "km": 16,
+        "limit": 360,
+        "start": "09:00",
+        "route": "城門水塘主壩至大帽山扶輪公園，累積爬升約 1,458 米。"
+      }
+    ],
+    "four-trails-mini-lantau-trail-2027": [
+      {
+        "km": 23,
+        "limit": 480,
+        "start": "09:00",
+        "route": "梅窩經大東山、鳳凰山至東涌北公園，累積爬升約 1,487 米。"
+      }
+    ],
+    "king-of-the-hills-lantau-2027": [
+      {
+        "km": 14
+      },
+      {
+        "km": 35
+      }
+    ],
+    "king-of-the-hills-tai-po-2027": [
+      {
+        "km": 16.9
+      },
+      {
+        "km": 35
+      }
+    ],
+    "four-trails-mini-wilson-trail-2027": [
+      {
+        "km": 17.4
+      }
+    ],
+    "four-trails-mini-hong-kong-trail-2027": [
+      {
+        "km": 16.4
+      }
+    ],
+    "global-6k-for-water-hong-kong-2027": [
+      {
+        "km": 6,
+        "tags": [
+          "慈善",
+          "主題"
+        ]
+      }
+    ],
+    "opanchu-usagi-run-2027": [
+      {
+        "km": 3,
+        "group": "體驗組",
+        "tags": [
+          "主題",
+          "娛樂"
+        ]
+      }
+    ],
+    "healthy-hike-run-tai-lam-2027": [
+      {
+        "km": 5
+      },
+      {
+        "km": 13
+      },
+      {
+        "km": 19
+      }
+    ],
+    "mrra-discovery-bay-2027": [
+      {
+        "km": 11.5
+      }
+    ],
+    "tung-yeung-shan-showdown-2027": [
+      {
+        "km": 16
+      }
+    ],
+    "world-heart-day-run-2027": [
+      {
+        "km": 10,
+        "fee": "HK$350",
+        "start": "08:00",
+        "tags": [
+          "慈善"
+        ]
+      }
+    ],
+    "fat-choi-run-2027": [
+      {
+        "km": 6.5,
+        "tags": [
+          "主題"
+        ]
+      }
+    ],
+    "toypa-charity-run-2027": [
+      {
+        "km": 5
+      }
+    ],
+    "lions-charity-run-2027": [
+      {
+        "km": 10
+      }
+    ],
+    "wonders-of-tai-mo-shan-2027": [
+      {
+        "km": 9
+      }
+    ],
+    "space-tunnel-run-2027": [
+      {
+        "km": 6
+      },
+      {
+        "km": 15
+      }
+    ]
+  },
+  "notes": {
+    "unicef-hero-run-powerun-2027": {
+      "end": "2026-11-23T12:00",
+      "proof": "https://run.unicef.org.hk/powerun/zh",
+      "state": "closed"
+    },
+    "kings-battle-marathon-2027": {
+      "end": "2026-12-14T08:00",
+      "proof": "https://www.acthk.org/p/11-news",
+      "state": "closed"
+    },
+    "salomon-hong-kong-2027": {
+      "state": "full",
+      "note": "5K 為親子二人隊。報名平台已顯示額滿，原截止日不代表仲有位。"
+    },
+    "rmac-shatin-10k-riverside-race-2027": {
+      "end": "2027-02-12",
+      "fee": "HK$350",
+      "limit": 90,
+      "start": "08:30",
+      "apply": "https://go.fitz.hk/ST10K2027",
+      "route": "石門站 D 出口集合，小瀝源沿城門河至馬鞍山海濱長廊折返。",
+      "method": "先到先得"
+    },
+    "kai-tak-discovery-run-2027": {
+      "route": "啟德體育園東營集合，自訂路線到檢查站打卡。距離為估算。",
+      "note": "主辦方未列截止日期。請先檢查表格有冇接受所選組別。"
+    }
+  },
+  "backup": {
+    "streetathon-inclusion-run-2027": {
+      "key": "streetathon-inclusion-run-2027",
+      "list": "https://www.startline.hk/events/streetathon-inclusion-run-2027",
+      "label": "報名狀態未確認",
+      "date": "2027-04-18",
+      "name": "街馬 - 共融跑",
+      "place": "中西區海濱長廊（中環段），龍和道起終點",
+      "url": "https://www.streetathon.com/tc/ir_eventinfo.php",
+      "type": "路跑"
+    },
+    "altra-battle-of-tung-yeung-shan-2027": {
+      "key": "altra-battle-of-tung-yeung-shan-2027",
+      "list": "https://www.startline.hk/events/altra-battle-of-tung-yeung-shan-2027",
+      "label": "報名中",
+      "date": "2027-04-25",
+      "name": "ALTRA 巔峰決戰系列 決戰東洋之巔",
+      "place": "獅子山公園",
+      "url": "https://rundaevents.com/summit/",
+      "type": "越野跑",
+      "notice": "系列報名期限與分站日期不符，請查單站安排。"
+    },
+    "altra-battle-of-cloudy-hill-2027": {
+      "key": "altra-battle-of-cloudy-hill-2027",
+      "list": "https://www.startline.hk/events/altra-battle-of-cloudy-hill-2027",
+      "label": "報名中",
+      "date": "2027-05-16",
+      "name": "ALTRA 巔峰決戰系列 決戰雲山之巔",
+      "place": "大埔頭遊樂場",
+      "url": "https://rundaevents.com/summit/",
+      "type": "越野跑",
+      "end": "2027-05-13T23:59",
+      "state": "listed"
+    },
+    "king-of-the-hills-hong-kong-island-2027": {
+      "key": "king-of-the-hills-hong-kong-island-2027",
+      "list": "https://www.startline.hk/events/king-of-the-hills-hong-kong-island-2027",
+      "label": "報名中",
+      "date": "2027-04-04",
+      "name": "山野之王 香港島站",
+      "place": "香港島",
+      "url": "https://www.raceresults.com.hk/event/483",
+      "type": "越野跑",
+      "state": "listed"
+    },
+    "four-trails-mini-maclehose-trail-2027": {
+      "key": "four-trails-mini-maclehose-trail-2027",
+      "list": "https://www.startline.hk/events/four-trails-mini-maclehose-trail-2027",
+      "label": "報名中",
+      "date": "2027-04-04",
+      "name": "迷你四徑 麥理浩徑",
+      "place": "城門水塘主壩出發",
+      "url": "https://www.fourtrailsmini.com/zh/%e8%b3%bd%e4%ba%8b/%e9%ba%a5%e7%90%86%e6%b5%a9%e5%be%91/",
+      "type": "越野跑",
+      "state": "listed"
+    },
+    "four-trails-mini-lantau-trail-2027": {
+      "key": "four-trails-mini-lantau-trail-2027",
+      "list": "https://www.startline.hk/events/four-trails-mini-lantau-trail-2027",
+      "label": "報名中",
+      "date": "2027-04-25",
+      "name": "迷你四徑 鳯凰徑",
+      "place": "梅窩銀河花園出發",
+      "url": "https://www.fourtrailsmini.com/zh/%e8%b3%bd%e4%ba%8b/%e9%b3%af%e5%87%b0%e5%be%91/",
+      "type": "越野跑",
+      "state": "listed"
+    },
+    "king-of-the-hills-lantau-2027": {
+      "key": "king-of-the-hills-lantau-2027",
+      "list": "https://www.startline.hk/events/king-of-the-hills-lantau-2027",
+      "label": "報名中",
+      "date": "2027-01-10",
+      "name": "山野之王 大嶼山站",
+      "place": "大嶼山",
+      "url": "https://www.raceresults.com.hk/event/483",
+      "type": "越野跑",
+      "state": "listed"
+    },
+    "king-of-the-hills-tai-po-2027": {
+      "key": "king-of-the-hills-tai-po-2027",
+      "list": "https://www.startline.hk/events/king-of-the-hills-tai-po-2027",
+      "label": "報名中",
+      "date": "2027-02-14",
+      "name": "山野之王 大埔站",
+      "place": "大埔",
+      "url": "https://www.raceresults.com.hk/event/483",
+      "type": "越野跑",
+      "state": "listed"
+    },
+    "four-trails-mini-wilson-trail-2027": {
+      "key": "four-trails-mini-wilson-trail-2027",
+      "list": "https://www.startline.hk/events/four-trails-mini-wilson-trail-2027",
+      "label": "報名中",
+      "date": "2027-03-06",
+      "name": "迷你四徑 衛奕信徑",
+      "place": "大埔頭遊樂場出發",
+      "url": "https://www.fourtrailsmini.com/zh/%e8%b3%bd%e4%ba%8b/rmac-%e8%a1%9b%e5%a5%95%e4%bf%a1%e5%be%91/",
+      "type": "越野跑",
+      "state": "listed"
+    },
+    "four-trails-mini-hong-kong-trail-2027": {
+      "key": "four-trails-mini-hong-kong-trail-2027",
+      "list": "https://www.startline.hk/events/four-trails-mini-hong-kong-trail-2027",
+      "label": "報名中",
+      "date": "2027-01-31",
+      "name": "迷你四徑 港島徑",
+      "place": "香港仔傷健樂園燒烤場出發",
+      "url": "https://www.fourtrailsmini.com/zh/%e8%b3%bd%e4%ba%8b/%e9%a6%99%e6%b8%af%e5%b3%b6/",
+      "type": "越野跑",
+      "state": "listed"
+    },
+    "global-6k-for-water-hong-kong-2027": {
+      "key": "global-6k-for-water-hong-kong-2027",
+      "list": "https://www.startline.hk/events/global-6k-for-water-hong-kong-2027",
+      "label": "已截止",
+      "date": "2027-01-10",
+      "name": "Global 6K for Water 香港站",
+      "place": "西九文化區藝術公園",
+      "url": "https://www.worldvision.org.hk/global6k",
+      "type": "路跑",
+      "state": "closed"
+    },
+    "opanchu-usagi-run-2027": {
+      "key": "opanchu-usagi-run-2027",
+      "list": "https://www.startline.hk/events/opanchu-usagi-run-2027",
+      "label": "報名中",
+      "date": "2027-02-14",
+      "name": "Opanchu Usagi 大步走派對",
+      "place": "沙田科學園",
+      "url": "https://joymiles.hk/opanchuusagirunhk/",
+      "type": "路跑",
+      "state": "listed"
+    },
+    "healthy-hike-run-tai-lam-2027": {
+      "key": "healthy-hike-run-tai-lam-2027",
+      "list": "https://www.startline.hk/events/healthy-hike-run-tai-lam-2027",
+      "label": "報名中",
+      "date": "2027-03-14",
+      "name": "Healthy Hike & Run Tai Lam",
+      "place": "大欖 Tai Tong Shan Road",
+      "url": "https://actionasiaevents.com/2027-healthy-hike-run-tai-lam/",
+      "type": "越野跑",
+      "state": "listed"
+    },
+    "mrra-discovery-bay-2027": {
+      "key": "mrra-discovery-bay-2027",
+      "list": "https://www.startline.hk/events/mrra-discovery-bay-2027",
+      "label": "報名狀態未確認",
+      "date": "2027-02-21",
+      "name": "越嶺兔之老虎奇愉記",
+      "place": "愉景灣愉景廣場",
+      "url": "https://www.mountainrangehk.com/mrradiscoverybay",
+      "type": "越野跑"
+    },
+    "tung-yeung-shan-showdown-2027": {
+      "key": "tung-yeung-shan-showdown-2027",
+      "list": "https://www.startline.hk/events/tung-yeung-shan-showdown-2027",
+      "label": "報名中",
+      "date": "2027-02-21",
+      "name": "跑.決戰東洋山 2027",
+      "place": "油塘鯉魚門遊樂場",
+      "url": "https://www.raceresults.com.hk/event/503",
+      "type": "越野跑",
+      "end": "2027-02-10T23:59",
+      "state": "listed"
+    },
+    "world-heart-day-run-2027": {
+      "key": "world-heart-day-run-2027",
+      "list": "https://www.startline.hk/events/world-heart-day-run-2027",
+      "label": "已額滿",
+      "date": "2027-01-10",
+      "name": "世界心臟日2026-27 健心跑",
+      "place": "香港科學園",
+      "url": "https://worldheartdayrun.hk/zh-hant",
+      "type": "路跑",
+      "state": "full"
+    },
+    "fat-choi-run-2027": {
+      "key": "fat-choi-run-2027",
+      "list": "https://www.startline.hk/events/fat-choi-run-2027",
+      "label": "報名中",
+      "date": "2027-02-08",
+      "name": "第四十六屆發財跑",
+      "place": "山頂凌霄閣",
+      "url": "https://www.hklrrc.org.hk/Fat-Choi-Run/",
+      "type": "路跑",
+      "state": "listed"
+    },
+    "toypa-charity-run-2027": {
+      "key": "toypa-charity-run-2027",
+      "list": "https://www.startline.hk/events/toypa-charity-run-2027",
+      "label": "報名狀態未確認",
+      "date": "2027-02-21",
+      "name": "第一屆傑青慈善跑",
+      "place": "西沙 GO PARK",
+      "url": "https://toypa.sportsoho.com/zh-hant/event-details",
+      "type": "路跑"
+    },
+    "lions-charity-run-2027": {
+      "key": "lions-charity-run-2027",
+      "list": "https://www.startline.hk/events/lions-charity-run-2027",
+      "label": "已截止",
+      "date": "2027-01-03",
+      "name": "獅子會愛心慈善跑暨傷健共融嘉年華",
+      "place": "香港科學園",
+      "url": "https://lionsrun.org/tc/",
+      "type": "路跑",
+      "state": "closed"
+    },
+    "wonders-of-tai-mo-shan-2027": {
+      "key": "wonders-of-tai-mo-shan-2027",
+      "list": "https://www.startline.hk/events/wonders-of-tai-mo-shan-2027",
+      "label": "報名中",
+      "date": "2027-02-13",
+      "name": "「大帽山之美」慈善越野跑",
+      "place": "大帽山",
+      "url": "https://www.raceresults.com.hk/event/489",
+      "type": "越野跑",
+      "end": "2027-02-10T23:59",
+      "state": "listed"
+    },
+    "space-tunnel-run-2027": {
+      "key": "space-tunnel-run-2027",
+      "list": "https://www.startline.hk/events/space-tunnel-run-2027",
+      "label": "報名狀態未確認",
+      "date": "2027-02-21",
+      "name": "時光隧道越野跑 Space Tunnel Run",
+      "place": "錦上路／大棠",
+      "url": "https://www.noracenogoal.com/nrng-races/spacetunnelrun",
+      "type": "越野跑"
+    },
+    "kings-battle-marathon-2027": {
+      "key": "kings-battle-marathon-2027",
+      "list": "https://www.startline.hk/events/kings-battle-marathon-2027",
+      "label": "已截止",
+      "date": "2027-01-01",
+      "name": "皇者之戰馬拉松",
+      "place": "馬鞍山",
+      "url": "https://www.acthk.org/event/p/3963",
+      "type": "路跑",
+      "state": "closed"
+    },
+    "unicef-hero-run-powerun-2027": {
+      "key": "unicef-hero-run-powerun-2027",
+      "list": "https://www.startline.hk/events/unicef-hero-run-powerun-2027",
+      "label": "已截止",
+      "date": "2027-01-03",
+      "name": "UNICEF HERO RUN 超能跑",
+      "place": "香港迪士尼樂園旅遊巴士停車場",
+      "url": "https://run.unicef.org.hk/powerun/zh",
+      "type": "路跑",
+      "state": "closed"
+    },
+    "salomon-hong-kong-2027": {
+      "key": "salomon-hong-kong-2027",
+      "list": "https://www.startline.hk/events/salomon-hong-kong-2027",
+      "label": "已截止",
+      "date": "2027-01-02",
+      "name": "SALOMON 香港動力挑戰賽",
+      "place": "城門水塘主壩",
+      "url": "https://www.salomon100.com/2027/Salomon50/",
+      "type": "越野跑",
+      "end": "2026-12-28T23:59",
+      "state": "closed"
+    },
+    "caritas-wellness-link-run-2027": {
+      "key": "caritas-wellness-link-run-2027",
+      "list": "https://www.startline.hk/events/caritas-wellness-link-run-2027",
+      "label": "已額滿",
+      "date": "2027-01-17",
+      "name": "明愛樂晴跑",
+      "place": "上水梧桐河畔",
+      "url": "https://www.rscwlnd.caritas.org.hk/%E6%98%8E%E6%84%9B%E6%A8%82%E6%99%B4%E8%B7%912027-%E5%BF%83%E7%B9%AB%E5%8C%97%E5%8D%80%E8%B7%91%E5%87%BA%E6%96%B0%E6%B0%A3%E8%B1%A1",
+      "type": "路跑",
+      "end": "2026-12-31T23:59",
+      "state": "full"
+    },
+    "kai-tak-discovery-run-2027": {
+      "key": "kai-tak-discovery-run-2027",
+      "list": "https://www.startline.hk/events/kai-tak-discovery-run-2027",
+      "label": "報名狀態未確認",
+      "date": "2027-01-10",
+      "name": "啟德探索跑",
+      "place": "啟德體育園東營",
+      "url": "https://www.jotform.com/terraxhk/kaitakdrun-2027",
+      "type": "定向"
+    },
+    "rmac-shatin-10k-riverside-race-2027": {
+      "key": "rmac-shatin-10k-riverside-race-2027",
+      "list": "https://www.startline.hk/events/rmac-shatin-10k-riverside-race-2027",
+      "label": "報名中",
+      "date": "2027-03-07",
+      "name": "RMAC「沙田10K」河畔賽（第21.5屆）",
+      "place": "沙田石門（城門河畔）",
+      "url": "https://www.hkmarathonpro.com/",
+      "type": "路跑",
+      "state": "listed"
+    },
+    "four-sacred-beasts-black-tortoise-2027": {
+      "key": "four-sacred-beasts-black-tortoise-2027",
+      "list": "https://www.startline.hk/events/four-sacred-beasts-black-tortoise-2027",
+      "label": "報名狀態未確認",
+      "date": "2027-01-31",
+      "name": "四神記 玄武鎮",
+      "place": "大欖郊野公園（大棠）",
+      "url": "https://rundaevents.com/black-tortoise-town/",
+      "type": "越野跑"
+    },
+    "four-sacred-beasts-tiger-leap-2027": {
+      "key": "four-sacred-beasts-tiger-leap-2027",
+      "list": "https://www.startline.hk/events/four-sacred-beasts-tiger-leap-2027",
+      "label": "報名狀態未確認",
+      "date": "2027-02-14",
+      "name": "四神記 白虎躍",
+      "place": "大帽山郊野公園茶水亭",
+      "url": "https://rundaevents.com/tiger-leap-2025/",
+      "type": "越野跑"
+    },
+    "protrek-cny-goat-tour-2027": {
+      "key": "protrek-cny-goat-tour-2027",
+      "list": "https://www.startline.hk/events/protrek-cny-goat-tour-2027",
+      "label": "報名中",
+      "date": "2027-02-08",
+      "name": "PROTREK 羊初三越野賽",
+      "place": "獅子山公園",
+      "url": "https://www.wildtrekhk.com/protrek-cny-goat-tour-%E7%BE%8A%E5%88%9D%E4%B8%89%E8%B6%8A%E9%87%8E%E8%B3%BD",
+      "type": "越野跑",
+      "end": "2027-02-04T23:59",
+      "state": "listed"
+    },
+    "trail-pulse-goat-2gether-2027": {
+      "key": "trail-pulse-goat-2gether-2027",
+      "list": "https://www.startline.hk/events/trail-pulse-goat-2gether-2027",
+      "label": "報名狀態未確認",
+      "date": "2027-02-08",
+      "name": "羊咩同行越野賽",
+      "place": "八仙嶺郊野公園．鶴藪水塘",
+      "url": "https://www.trailpulse-hk.com/goat2gether",
+      "type": "越野跑"
+    },
+    "green-power-hike-2027": {
+      "key": "green-power-hike-2027",
+      "list": "https://www.startline.hk/events/green-power-hike-2027",
+      "label": "報名中",
+      "date": "2027-01-30",
+      "name": "綠色力量環島行",
+      "place": "山頂道出發（港島徑）",
+      "url": "https://hike.greenpower.org.hk/",
+      "type": "越野跑",
+      "state": "listed"
+    },
+    "hk50-west-2027": {
+      "key": "hk50-west-2027",
+      "list": "https://www.startline.hk/events/hk50-west-2027",
+      "label": "報名狀態未確認",
+      "date": "2027-02-20",
+      "name": "HK50 West",
+      "place": "城門水塘",
+      "url": "https://actionasiaevents.com/2027-hk50-west-hong-kong/",
+      "type": "越野跑"
+    },
+    "china-coast-marathon-2027": {
+      "key": "china-coast-marathon-2027",
+      "list": "https://www.startline.hk/events/china-coast-marathon-2027",
+      "label": "報名中",
+      "date": "2027-02-21",
+      "name": "China Coast Marathon",
+      "place": "西貢北潭涌（萬宜水庫）",
+      "url": "https://avohk.org/index.php/ccm_raceinfo/",
+      "type": "路跑",
+      "state": "listed"
+    }
+  },
+  "watch": [
+    {
+      "id": "watch-pacers",
+      "series": "watch-pacers",
+      "name": "飛達迎夏慈善活力跑",
+      "region": "香港",
+      "place": "科學園",
+      "date": "",
+      "km": 10,
+      "match": "迎夏慈善",
+      "tags": [
+        "慈善"
+      ],
+      "watchMonth": "2027-04",
+      "url": "https://pacersrun.sportsoho.com/zh-hant",
+      "proof": "https://pacersrun.sportsoho.com/zh-hant",
+      "last": "上屆 2026 年 4 月 26 日。2027 日期及組別仍待公布。",
+      "checked": "2026-12-21T15:48:18.420Z"
+    },
+    {
+      "id": "watch-tsuenwan",
+      "series": "watch-tsuenwan",
+      "name": "荃灣 10K 超級夏日挑戰賽",
+      "region": "香港",
+      "place": "荃灣",
+      "date": "",
+      "km": 10,
+      "match": "荃灣10K",
+      "tags": [],
+      "watchMonth": "2027-08",
+      "url": "https://www.hkmarathonpro.com/",
+      "proof": "https://www.hkmarathonpro.com/",
+      "last": "上屆 2026 年 8 月 30 日。2027 日期及組別仍待公布。",
+      "checked": "2026-12-21T15:48:18.420Z"
+    },
+    {
+      "id": "watch-avo1",
+      "series": "watch-avo1",
+      "name": "AVOHK 五公里系列賽・寶雲道",
+      "region": "香港",
+      "place": "寶雲道",
+      "date": "",
+      "km": 5,
+      "match": "寶雲道",
+      "tags": [],
+      "watchMonth": "2027-08",
+      "url": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "proof": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "last": "上屆 2026 年 8 月 15 日。2027 日期及組別仍待公布。",
+      "checked": "2026-12-21T15:48:18.420Z"
+    },
+    {
+      "id": "watch-avo2",
+      "series": "watch-avo2",
+      "name": "AVOHK 五公里系列賽・大潭篤",
+      "region": "香港",
+      "place": "大潭篤水塘",
+      "date": "",
+      "km": 5,
+      "match": "大潭篤水塘",
+      "tags": [],
+      "watchMonth": "2027-08",
+      "url": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "proof": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "last": "上屆 2026 年 8 月 22 日。2027 日期及組別仍待公布。",
+      "checked": "2026-12-21T15:48:18.420Z"
+    },
+    {
+      "id": "watch-avo3",
+      "series": "watch-avo3",
+      "name": "AVOHK 五公里系列賽・布力徑",
+      "region": "香港",
+      "place": "布力徑",
+      "date": "",
+      "km": 5,
+      "match": "布力徑",
+      "tags": [],
+      "watchMonth": "2027-09",
+      "url": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "proof": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "last": "上屆 2026 年 9 月 5 日。2027 日期及組別仍待公布。",
+      "checked": "2026-12-21T15:48:18.420Z"
+    },
+    {
+      "id": "watch-avo4",
+      "series": "watch-avo4",
+      "name": "AVOHK 五公里系列賽・南灣",
+      "region": "香港",
+      "place": "南灣",
+      "date": "",
+      "km": 5,
+      "match": "南灣",
+      "tags": [],
+      "watchMonth": "2027-09",
+      "url": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "proof": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "last": "上屆 2026 年 9 月 12 日。2027 日期及組別仍待公布。",
+      "checked": "2026-12-21T15:48:18.420Z"
+    },
+    {
+      "id": "watch-saucony",
+      "series": "watch-saucony",
+      "name": "香港 10 公里錦標賽",
+      "region": "香港",
+      "place": "全港",
+      "date": "",
+      "km": 10,
+      "match": "十公里錦標賽",
+      "tags": [
+        "競技"
+      ],
+      "watchMonth": "2027-10",
+      "url": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "proof": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "last": "上屆 2026 年 10 月 4 日。2027 日期及組別仍待公布。",
+      "checked": "2026-12-21T15:48:18.420Z"
+    },
+    {
+      "id": "watch-lua",
+      "series": "watch-lua",
+      "name": "保協生命傳愛慈善跑",
+      "region": "香港",
+      "place": "香港",
+      "date": "",
+      "km": 10,
+      "match": "保協生命傳愛",
+      "tags": [
+        "慈善"
+      ],
+      "watchMonth": "2027-10",
+      "url": "https://luacharityrun2026.sportsoho.com/zh-hant",
+      "proof": "https://luacharityrun2026.sportsoho.com/zh-hant",
+      "last": "上屆 2026 年 10 月 25 日。2027 日期及組別仍待公布。",
+      "checked": "2026-12-21T15:48:18.420Z"
+    },
+    {
+      "id": "watch-bridge",
+      "series": "watch-bridge",
+      "name": "港珠澳大橋香港段半馬拉松",
+      "region": "香港",
+      "place": "大嶼山",
+      "date": "",
+      "km": 21.0975,
+      "match": "港珠澳大橋",
+      "tags": [],
+      "watchMonth": "2027-11",
+      "url": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "proof": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "last": "上屆 2026 年 11 月 15 日。2027 日期及組別仍待公布。",
+      "checked": "2026-12-21T15:48:18.420Z"
+    },
+    {
+      "id": "watch-disney",
+      "series": "watch-disney",
+      "name": "香港迪士尼奇妙跑步嘉年華",
+      "region": "香港",
+      "place": "香港迪士尼樂園",
+      "date": "",
+      "km": 10,
+      "match": "迪士尼奇妙跑步",
+      "tags": [
+        "主題",
+        "娛樂"
+      ],
+      "watchMonth": "2027-11",
+      "url": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "proof": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "last": "上屆 2026 年 11 月 28–29 日。2027 日期及組別仍待公布。",
+      "checked": "2026-12-21T15:48:18.420Z"
+    },
+    {
+      "id": "watch-shekmun",
+      "series": "watch-shekmun",
+      "name": "石門 10 公里賽",
+      "region": "香港",
+      "place": "石門",
+      "date": "",
+      "km": 10,
+      "match": "石門10",
+      "tags": [],
+      "watchMonth": "2027-12",
+      "url": "https://www.hkmarathonpro.com/",
+      "proof": "https://www.hkmarathonpro.com/",
+      "last": "上屆 2026 年 12 月 6 日。2027 日期及組別仍待公布。",
+      "checked": "2026-12-21T15:48:18.420Z"
+    },
+    {
+      "id": "watch-half",
+      "series": "watch-half",
+      "name": "香港半馬拉松錦標賽",
+      "region": "香港",
+      "place": "全港",
+      "date": "",
+      "km": 21.0975,
+      "match": "香港半馬拉松錦標賽",
+      "tags": [
+        "競技"
+      ],
+      "watchMonth": "2027-12",
+      "url": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "proof": "https://www.hkaaa.com/tc/template.php?menu_refid=72&refid=98",
+      "last": "上屆 2026 年 12 月 13 日。2027 日期及組別仍待公布。",
+      "checked": "2026-12-21T15:48:18.420Z"
+    },
+    {
+      "id": "watch-taipo",
+      "series": "watch-taipo",
+      "name": "大埔半程馬拉松・10K",
+      "region": "香港",
+      "place": "科學園",
+      "date": "",
+      "km": 10,
+      "match": "大埔半馬",
+      "tags": [],
+      "watchMonth": "2027-12",
+      "url": "https://tphm.sportsoho.com/",
+      "proof": "https://tphm.sportsoho.com/",
+      "last": "上屆 2026 年 12 月 27 日賽期。2027 日期及組別仍待公布。",
+      "checked": "2026-12-21T15:48:18.420Z"
+    }
+  ],
+  "other": [
+    {
+      "id": "schkm-5",
+      "series": "schkm",
+      "name": "渣打香港馬拉松",
+      "region": "香港",
+      "place": "海濱跑",
+      "date": "2027-01-16",
+      "km": 5,
+      "group": "5K 海濱跑",
+      "method": "公眾抽籤",
+      "end": "2026-10-26",
+      "limit": 60,
+      "start": "08:00",
+      "fee": "HK$300",
+      "state": "closed",
+      "tags": [
+        "休閒"
+      ],
+      "url": "https://www.hkmarathon.com/zh-hant/",
+      "list": "https://www.startline.hk/events/standard-chartered-hong-kong-marathon-2027",
+      "checked": "2026-12-21T15:48:18.420Z"
+    },
+    {
+      "id": "walk-5",
+      "series": "walk",
+      "name": "SKECHERS Friendship Walk",
+      "region": "香港",
+      "place": "西九文化區",
+      "date": "2027-04-11",
+      "km": 5,
+      "tags": [
+        "健步",
+        "主題"
+      ],
+      "url": "https://friendshipwalk.skechers.com.hk/zh-hant",
+      "list": "https://fitz.hk/hksports-timetable/",
+      "checked": "2026-12-21T15:48:18.420Z",
+      "note": "5 公里健步活動，請按主辦方規則步行參與。"
+    }
+  ]
+}

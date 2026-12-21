@@ -5,7 +5,7 @@ const icons={heart:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8
 const icon=(k,n=18,fill=false)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`
 const save=(k,v)=>{try{localStorage.setItem('radar.'+k,JSON.stringify(v))}catch{}}
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('radar.'+k))??d}catch{return d}}
-const saved=new Set(load('saved',[])), modal=$('#modal'), races=data.races, byId=new Map(races.map(r=>[r.id,r]))
+const saved=new Set(load('saved',[])), modal=$('#modal'), races=data.races.filter(r=>!r.redirect), byId=new Map(data.races.map(r=>[r.id,r]))
 const today=()=>isoAt(Date.now()).slice(0,10), md=t=>t?.slice(5,10).replace('-','/'), stamp=t=>isoAt(t).replace('T',' '),old=t=>!t||Date.now()-Date.parse(t)>36*3600000
 const done=r=>['已額滿','已截止','已完結','取消'].includes(status(r))
 const when=(t,r)=>!t?'待公布':t.length===10?t+'（鐘點未公布）':isoAt(instant(t,r)).replace('T',' ')+(offset(r)===9?' 香港 ／ '+t.replace('T',' ')+' 當地':'')
@@ -22,21 +22,27 @@ const link=(url,text,css='link')=>/^https:\/\//.test(url||'')?`<a class="${css}"
 const select=(opts,val)=>opts.map(k=>`<option ${k===val?'selected':''}>${esc(k)}</option>`).join('')
 const defaults={month:'所有月份',style:'所有性質',terrain:'所有路面',cut:'所有時限',stage:'所有狀態',target:'',exact:false}
 let f={...defaults,...load('settings',{})}, tab='全部',view='list',order='推薦排序',max=18,month='2027-01',mode='比賽日',chosen='',logDay='',logKind='全部變動',lastFocus
-const months=[...new Set(races.filter(r=>r.date).map(r=>r.date.slice(0,7)))].sort()
+const months=Array.from({length:12},(_,i)=>'2027-'+String(i+1).padStart(2,'0'))
 const nav={list:'賽事總覽',calendar:'賽事月曆',log:'更新紀錄'}
-const tabs=['全部','香港','海外旅跑','主題跑','越野跑','待公布']
+const tabs=['全部','香港','海外旅跑','主題跑','越野跑','其他距離','待公布']
 const timeLabel=r=>r.limit?pace(r)+' / km':r.suggest?'大會建議時間':''
 function deadline(r){
+  if(r.watchMonth)return '上屆 '+Number(r.watchMonth.slice(-2))+' 月 · 今年未公布'
   if(!r.date)return r.notice?'新公告待核實':'追蹤下一屆'
-  if(status(r)==='已額滿')return '以報名頁為準'
+  if(status(r)==='已額滿')return '名額已滿'
+  if(status(r)==='已截止'&&!r.end)return '已停止報名'
+  if(status(r)==='已截止'&&r.end)return r.end.slice(0,10).replaceAll('-','/')+' 截止'
   if(status(r)==='即將開放')return md(hkDate(r.begin,r))+' 開放'
-  if(r.failed)return '最新狀態待核實'
+  if(r.failed)return '來源更新失敗'
+  if(r.notice&&!r.end)return '詳情見公告'
+  if(r.state==='listed'&&!r.end)return '賽曆顯示報名中'
+  if(r.list&&!r.end)return '賽曆未列截止日'
   if(!r.end)return r.method||'截止日期待核實'
   const g=gap(r)
   return md(hkDate(r.end,r))+' 截止'+(done(r)||g>60?'':g===0?' · 今日':g>0?' · 餘 '+g+' 日':'')
 }
 function row(r){
-  return `<article class="row"><div class="day"><b>${md(r.date)||'待定'}</b>${dayLabel(r.date)||'2027'}</div>
+  return `<article class="row"><div class="day"><b>${md(r.date)||(r.watchMonth?Number(r.watchMonth.slice(-2))+'月':'待定')}</b>${dayLabel(r.date)||(r.watchMonth?'上屆':'2027')}</div>
   <div><h3><button data-open="${esc(r.id)}">${title(r)}</button></h3>
   <div class="meta"><span class="pin">${icon('pin',14)}${esc(r.region)} · ${esc(r.place)}</span>${tags(r)}</div></div>
   <div class="limit">${r.limit?'<b>'+r.limit+' 分鐘</b>':r.suggest?'<b>建議 '+r.suggest+' 分</b>':'時限待核實'}<small>${timeLabel(r)|| (r.list?'賽曆資料':'查看大會資料')}</small></div>
@@ -45,14 +51,15 @@ function row(r){
 }
 function matches(r){
   if(view==='saved'&&!saved.has(r.id))return false
+  if(tab==='其他距離'&&(r.region!=='香港'||[5,10,21.0975,42.195].includes(r.km)||r.km>=8&&r.km<=11))return false
   if(tab==='香港'&&r.region!=='香港'||tab==='海外旅跑'&&r.region==='香港'||tab==='主題跑'&&!r.tags.includes('主題')||tab==='越野跑'&&!r.tags.includes('越野')||tab==='待公布'&&r.date||tab==='即將截止'&&!soon(r)||tab==='報名期內'&&status(r)!==tab)return false
   const d=$('#dist').value,c=$('#region').value,q=$('#search').value.trim().toLowerCase()
   if(d&&(d==='8–11K'?r.km<8||r.km>11:d!==km(r))||c&&r.region!==c)return false
-  if(f.month!==defaults.month&&!r.date.startsWith(f.month)||f.style!==defaults.style&&!r.tags.includes(f.style))return false
+  if(!(view==='calendar'&&mode==='報名日')&&f.month!==defaults.month&&!(r.date||r.watchMonth||'').startsWith(f.month)||f.style!==defaults.style&&!r.tags.includes(f.style))return false
   if(f.terrain!==defaults.terrain&&(f.terrain==='越野')!==r.tags.includes('越野'))return false
   if(f.cut!==defaults.cut&&!(r.limit>=parseInt(f.cut)))return false
   if(f.exact&&(!r.limit||!f.target||budget(r,+f.target)<0))return false
-  if(f.stage!==defaults.stage&&(f.stage==='未截止'?done(r)||!r.date:f.stage!==status(r)))return false
+  if(f.stage!==defaults.stage&&(f.stage==='未截止'?!withinPeriod(r):f.stage!==status(r)))return false
   return !q||[r.name,r.group,r.region,r.place,r.original,r.route,km(r),r.tags].join(' ').toLowerCase().includes(q)
 }
 function rank(r){
@@ -62,7 +69,9 @@ const dateOrder=(a,b)=>(a.date||'z').localeCompare(b.date||'z')
 const compare=(a,b)=>order==='比賽日期'?dateOrder(a,b):order==='最快截止'?Number(done(a))-Number(done(b))||gap(a)-gap(b)||dateOrder(a,b):rank(a)-rank(b)||gap(a)-gap(b)||dateOrder(a,b)
 const opening=()=>races.filter(r=>status(r)==='報名期內').length
 function render(){
-  $('#nav').innerHTML=Object.entries(nav).map(([k,v])=>`<button class="${view===k?'sel':''}" data-view="${k}" aria-pressed="${view===k}">${icon(k,16)}${v}</button>`).join('')
+  const insideLog=view==='log'||view==='health'
+  const current=insideLog?'log':view
+  $('#nav').innerHTML=Object.entries(nav).map(([k,v])=>`<button class="${current===k?'sel':''}" data-view="${k}" aria-pressed="${current===k}">${icon(k,16)}${v}</button>`).join('')
   $('#saved').innerHTML=icon('heart')+'我的收藏 <b>'+saved.size+'</b>'
   $('#saved').classList.toggle('sel',view==='saved')
   $('#hero').hidden=view!=='list'
@@ -70,24 +79,43 @@ function render(){
   const delayed=old(data.asOf)
   $('#asOf').className=delayed?'stale':''
   $('#asOf').textContent=(delayed?'資料可能已過期 · ':'')+'更新於 '+stamp(data.asOf)+(data.issues.length?' · 部分未核實':'')
-  $('#logLink').hidden=view==='log'
-  $('#tabs').hidden=$('#controls').hidden=view==='log'
+  $('#logLink').hidden=insideLog
+  $('#tabs').hidden=$('#controls').hidden=insideLog
   $('#tabs').innerHTML=tabs.map(t=>`<button data-tab="${t}" aria-pressed="${t===tab}" class="${t===tab?'sel':''}">${t}</button>`).join('')
   results()
 }
 function results(){
   const out=$('#content')
+  if(view==='health'){out.innerHTML=sourceHealth();return}
   if(view==='log'){out.innerHTML=updates();return}
   const filters=Object.keys(defaults).filter(k=>defaults[k]!==f[k])
   $('#filter').classList.toggle('on',!!filters.length)
   $('#active').innerHTML=(!tabs.includes(tab)?`<button data-tab="全部">${tab} ×</button>`:'')+filters.map(k=>`<button data-clear="${k}">${esc(k==='target'?'10K '+f[k]+' 分鐘':k==='exact'?'時限足夠':f[k])} ×</button>`).join('')+((filters.length||$('#dist').value||$('#region').value||$('#search').value)?'<button id="reset">重設</button>':'')
   const all=races.filter(matches).sort(compare)
-  if(view==='calendar'){out.innerHTML=calendar(all);return}
+  const hk=tab==='香港'||tab==='其他距離'||$('#region').value==='香港'
+  const monthBar=hk?hkMonths():''
+  if(view==='calendar'){out.innerHTML=monthBar+calendar(all);return}
   const label=view==='saved'?'我的收藏':tab==='全部'?'探索賽事':tab
-  out.innerHTML=`<div class="bar"><h2>${label}<small aria-live="polite">${all.length} 個組別</small></h2><select id="sort" aria-label="排序">${select(['推薦排序','最快截止','比賽日期'],order)}</select></div>`+
-  (all.length?'<div class="list">'+all.slice(0,max).map(row).join('')+'</div>':empty())+(all.length>max?`<button class="smallBtn more" id="more">顯示更多 · 尚餘 ${all.length-max} 個組別</button>`:'')
+  out.innerHTML=monthBar+`<div class="bar"><h2>${label}<small aria-live="polite">${all.length} 個組別</small></h2><select id="sort" aria-label="排序">${select(['推薦排序','最快截止','比賽日期'],order)}</select></div>`+
+  ((hk&&f.month!==defaults.month)?monthList(all):(all.length?'<div class="list">'+all.slice(0,max).map(row).join('')+'</div>':empty()))+(all.length>max&&!(hk&&f.month!==defaults.month)?`<button class="smallBtn more" id="more">顯示更多 · 尚餘 ${all.length-max} 個組別</button>`:'')
 }
 const empty=()=>`<div class="empty panel"><p>${view==='saved'&&!saved.size?'撳賽事旁邊嘅心形，就可以喺呢部裝置收藏。':'暫時未有符合條件嘅賽事。'}</p><button class="link" data-view="list">返回全部賽事</button></div>`
+function hkMonths(){
+  const has=(m,key)=>races.some(r=>r.region==='香港'&&r[key]?.startsWith(m))
+  const active=view==='calendar'?month:f.month
+  return '<section class="season" aria-label="香港全年賽事"><div class="strip">'+
+    (view==='calendar'?'':'<button data-month="" aria-pressed="'+(active===defaults.month)+'">全年</button>')+
+    months.map((m,i)=>'<button data-month="'+m+'" aria-pressed="'+(m===active)+'">'+(i+1)+'月<small>'+(has(m,'date')?'有賽事':has(m,'watchMonth')?'上屆':'未見')+'</small></button>').join('')+
+    '</div><p>香港全年概覽 · 「上屆」只供參考，未有新一屆日期。距離及狀態篩選套用於下方清單。</p></section>'
+}
+function watchPanel(all,m){
+  const list=all.filter(r=>r.watchMonth===m)
+  return list.length?'<h3 class="section">往屆同月 · 2027 待公布</h3><div class="list">'+list.map(row).join('')+'</div>':''
+}
+function monthList(all){
+  const dated=all.filter(r=>r.date)
+  return (dated.length?'<div class="list">'+dated.map(row).join('')+'</div>':'<p class="panel empty">呢個月未有符合條件嘅已公布賽事。</p>')+watchPanel(all,f.month)
+}
 function calendar(all){
   const [y,m]=month.split('-').map(Number),days=new Date(y,m,0).getDate(),pad=n=>String(n).padStart(2,'0')
   const events=[]
@@ -107,17 +135,56 @@ function calendar(all){
   return `<div class="bar"><div class="switch"><button data-move="-1" aria-label="上一月">‹</button><b>${y} 年 ${m} 月</b><button data-move="1" aria-label="下一月">›</button></div><div class="switch">${['比賽日','報名日'].map(t=>`<button data-mode="${t}" class="${mode===t?'sel':''}">${t}</button>`).join('')}</div></div>
     <div class="panel week">${Array.from('日一二三四五六',x=>'<strong>'+x+'</strong>').join('')+cells.join('')}</div>
     <div class="bar"><h2>${chosen||'本月'} · ${mode}</h2>${chosen?'<button data-day="">顯示全月</button>':''}</div>
-    <div class="panel">${events.map(({r,d,what})=>`<div class="item">${md(d)} · ${what}　<button data-open="${esc(r.id)}">${title(r)} · ${km(r)}</button></div>`).join('')||'<p class="empty">本月未有符合條件嘅日期。</p>'}</div>`
+    <div class="panel">${events.map(({r,d,what})=>`<div class="item">${md(d)} · ${what}　<button data-open="${esc(r.id)}">${title(r)} · ${km(r)}</button></div>`).join('')||'<p class="empty">本月未有符合條件嘅日期。</p>'}</div>`+(!chosen&&mode==='比賽日'?watchPanel(all,month):'')
 }
 function raceHistory(r){
   const events=data.log.filter(e=>e.id===r.id)
   return events.map(e=>`<p>${stamp(e.at)}　${esc(e.diff.join(' · '))}${e.from&&e.diff.some(d=>d.endsWith('→ 已額滿'))?'<br>上次核實於 '+stamp(e.from)+'，確實額滿時間未明。':''}</p>`).join('')
 }
+function sourceHealth(){
+  const audit=data.monitor
+  const back='<button class="link" data-view="log">← 更新紀錄</button>'
+  if(!audit?.runs?.length)return back+'<p class="empty">呢份舊快照未有來源紀錄。</p>'
+  const {sources,runs}=audit
+  const broken=sources.filter(s=>s.problem),priority=broken.filter(s=>s.streak>=3)
+  const unknown=races.filter(r=>r.date&&r.date>=today()&&!r.failed&&!r.end&&!done(r)&&r.state!=='postpone')
+  const stale=races.filter(r=>r.failed&&r.date>=today())
+  const stampOr=t=>t?stamp(t):'未有紀錄'
+  function source(s){
+    const state=s.streak>=3?'優先跟進':s.problem?'要檢查':'正常'
+    const label=s.problem?s.problem:s.count+' 項 · 最近成功 '+stampOr(s.lastGood)
+    return '<details class="source"><summary><span class="signal '+(s.streak>=3?'alert':s.problem?'watch':'')+'">'+state+'</span><span><b>'+esc(s.name)+'</b><small>'+esc(label)+'</small></span></summary>'+
+      '<div class="method"><code>'+esc(s.rule)+'</code><p>'+esc(s.how)+'</p>'+
+      (s.problem?'<p>連續 '+s.streak+' 次異常 · 本次讀到 '+s.count+' 項<br>最近成功 '+stampOr(s.lastGood)+'</p>':'')+
+      (s.lastBad&&!s.problem?'<p>上次異常 '+stampOr(s.lastBad)+' · '+esc(s.lastReason)+'</p>':'')+
+      link(s.url,'查閱來源')+'</div></details>'
+  }
+  function group(label,rows,desc){
+    return '<details class="queue panel"><summary>'+label+' · '+rows.length+' 組</summary><p class="desc">'+desc+'</p>'+
+      rows.slice().sort(dateOrder).map(r=>'<button data-open="'+esc(r.id)+'">'+md(r.date)+'　'+title(r)+' · '+esc(km(r))+'</button>').join('')+'</details>'
+  }
+  function run(entry){
+    return '<details class="source"><summary><span class="signal '+(entry.errors.length?'watch':'')+'">'+(entry.errors.length?entry.errors.length+' 異常':'正常')+'</span><span><b>'+stamp(entry.at)+'</b><small>'+entry.checked+' 項檢查 · 新增 '+entry.added+' 個組別</small></span></summary>'+
+      '<div class="method">'+(entry.errors.map(e=>'<p>'+esc(e.name)+' · '+esc(e.reason)+'</p>').join('')||'全部來源檢查通過。')+'</div></details>'
+  }
+  const stat=(n,name)=>'<div><b>'+n+'</b><span>'+name+'</span></div>'
+  return '<section class="health">'+back+'<div class="bar"><h2>來源檢查與擷取規則</h2></div>'+
+    '<div class="metrics">'+stat(sources.length-broken.length,'正常')+stat(broken.length,'有異常')+stat(priority.length,'優先跟進')+stat(runs[0].added,'新增組別')+'</div>'+
+    '<p class="desc">香港時間 · 上次發布 '+stamp(data.asOf)+'。連續 3 次異常會標為優先跟進。數量比上次正常少一半時亦會提示（至少 6 項起計）。</p>'+
+    (old(data.asOf)?'<p class="late">已超過 36 小時未更新，請查看排程。</p>':'')+
+    '<h3>待核對資料</h3>'+group('更新失敗，保留舊資料',stale,'重試成功前，請直接查閱大會頁面。')+
+    group('未有確實截止日期',unknown,'包括額滿即止、只列出報名狀態，或者仍未搵到限期嘅賽事。')+
+    '<h3>擷取規則</h3><p class="desc">撳開查看方法、來源同最近一次成功時間。各規則按賽事、組別或公告計數，會有重疊。正常只代表讀到指定欄位。</p>'+
+    '<div class="panel">'+sources.map(source).join('')+'</div>'+
+    '<h3>近 30 日紀錄</h3><p class="desc">只收錄已發布嘅檢查，最多 90 次。整次執行失敗或冇執行，請查 '+link('https://github.com/nok4123456/run-radar/actions/workflows/pages.yml','GitHub Actions')+'。</p>'+
+    '<div class="panel">'+runs.map(run).join('')+'</div></section>'
+}
 function updates(){
   const days=[...new Set([today(),...data.log.map(e=>stamp(e.at).slice(0,10))])]
   const day=logDay||today(),events=data.log.filter(e=>stamp(e.at).startsWith(day)&&(logKind==='全部變動'||e.diff.join(' ').includes(logKind)))
   return `<div class="bar"><h2>每日更新紀錄</h2><div class="switch"><select aria-label="日期" id="logDay">${select(days,day)}</select><select aria-label="變動" id="logKind">${select(['全部變動','新增','額滿','重開','截止','延期','取消'],logKind)}</select></div></div>
-    <p class="desc">${data.issues.length?'未能核實，保留上次資料 · '+esc(data.issues.join('、')):'按香港日期顯示。首次收錄日未必係開放報名日。'}</p>
+    <a class="checklink" href="#sources">來源檢查與擷取規則 <span>查看紀錄 →</span></a>
+    <p class="desc">${data.issues.length?'來源需要檢查 · '+esc(data.issues.join('、')):'按香港日期顯示。首次收錄日未必係開放報名日。'}</p>
     <h3 class="section">${events.length} 項變動</h3><div class="panel">${events.map(e=>{const r=byId.get(e.id);return `<div class="item"><button data-open="${esc(r.id)}">${title(r)} · ${km(r)}</button><span>${stamp(e.at).slice(-5)}　${esc(e.diff.join(' · '))}</span></div>`}).join('')||`<p class="empty">${day>stamp(data.asOf).slice(0,10)?'今日未完成更新。':'未見符合條件嘅變動。'}</p>`}</div>`
 }
 function show(heading,body,actions=''){
@@ -140,12 +207,13 @@ function detail(r){
   show(title(r),`<div class="tags">${badge(r)}${tags(r)}</div>
     <p>${esc(r.original||'')} ${esc(r.region)} · ${esc(r.place)}</p>
     ${r.failed||old(r.checked)?'<p class="badge warm">未能取得最新資料，請到大會網站確認。</p>':''}
+    ${r.watchMonth?'<p>只供參考 · 距離與月份來自往屆，唔代表 2027 年已定賽期。</p>':''}
     ${r.notice?'<p>'+esc(r.notice)+'</p>':''}
     <div class="facts">
     ${fact('比賽日期',r.date?r.date+' '+dayLabel(r.date)+' '+(r.start?r.start+' 當地':''):'待公布')}
     ${fact('報名方式',r.method||'見報名頁')}
     ${r.begin?fact('開放',when(r.begin,r)):''}
-    ${fact('截止',r.end?when(r.end,r):r.method?'額滿即止':'未公布或待核實')}
+    ${fact('截止',r.end?when(r.end,r):done(r)?status(r):r.method==='額滿即止'?'額滿即止':'未公布或待核實')}
     ${(r.steps||[]).map(([k,v])=>fact(k,when(v,r))).join('')}
     ${fact('費用',r.fee||'見報名頁')+fact('完賽時限',cutoff)}
     </div>
@@ -154,23 +222,31 @@ function detail(r){
     <h3>路線與出發</h3><p>${esc(r.route||r.place+' · 詳細路線、爬升及中途關門請查大會資料。')}</p>
     ${r.note?'<p>'+esc(r.note)+'</p>':''}${link(r.map,'路線及詳情')}
     ${r.region!=='香港'?'<h3>旅跑安排</h3><p>'+esc(r.travel||'出發前請向主辦方核對海外報名渠道、付款方式、當地收件要求及最遲領包時間。')+'</p>':''}
-    <h3>搶手程度與紀錄</h3><p>${esc(historyText)}</p>${link(r.proof,'往屆來源')}${raceHistory(r)}
+    <h3>搶手程度與紀錄</h3><p>${esc(historyText)}</p>${link(r.proof,r.watchMonth||r.last||r.heat?'往屆來源':'截止公告')}${raceHistory(r)}
     <h3>資料來源</h3><p>${r.checked?'上次讀取 '+stamp(r.checked):'待核實'} · 香港時間</p>
     <p>${r.list?'此組別按公開賽曆收錄，截止及餘額請向主辦方確認。':'報名期內仍有機會提早額滿。日期如無鐘點，請提前報名。'}</p>
-    ${link(r.url,r.list?'賽事資料':'大會資料')}${link(r.list,'賽曆來源')}
+    ${link(r.url,r.list?'賽事資料':'大會資料')}${link(r.list,r.list===r.second?'起跑線賽曆':'賽曆來源')}${r.list!==r.second?link(r.second,'起跑線核對'):''}
     <p id="shareMsg" role="status"></p>`,
     book(r)+`<button class="share" data-share="${esc(r.id)}">${icon('share')}分享</button>`+link(r.form||r.apply||r.url,done(r)||!r.date?'查看來源':r.form||r.apply?'查看報名':'賽事詳情','primary'))
 }
 function syncHash(){
   const id=location.hash.slice(1),r=byId.get(id)
-  if(r)detail(r)
+  if(id==='sources'){
+    if(modal.open)modal.close()
+    view='health';render();window.scrollTo(0,0);return
+  }
+  if(!id&&view==='health'&&!modal.open){view='log';render();return}
+  if(/^hk-(0[1-9]|1[0-2])$/.test(id)){
+    tab='香港';view='list';f={...defaults,month:'2027-'+id.slice(3)};month=f.month;render();historyReplace();return
+  }
+  if(r)detail(r.redirect?byId.get(r.redirect):r)
   else if(modal.open)modal.close()
 }
 function closeModal(){
   if(location.hash)historyReplace()
   modal.close()
 }
-function historyReplace(){window.history.replaceState(null,'',location.href.split('#')[0])}
+function historyReplace(){window.history.replaceState(null,'',location.href.split('#')[0]+(view==='health'?'#sources':''))}
 function reset(){
   f={...defaults};save('settings',f);tab='全部';order='推薦排序';chosen=''
   for(const k of ['search','region','dist'])$('#'+k).value=''
@@ -192,6 +268,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,a')
   if(!b)return
   const d=b.dataset
+  if('month' in d){f.month=d.month||defaults.month;month=d.month||month;chosen='';max=18;render();return}
   if(d.open){location.hash=d.open;return}
   if(d.save){
     saved.has(d.save)?saved.delete(d.save):saved.add(d.save);save('saved',[...saved])
@@ -205,14 +282,15 @@ document.addEventListener('click',e=>{
   if(b.id==='close'){closeModal();return}
   if(b.id==='pace'||b.id==='filter'){if(location.hash)historyReplace();prefs();return}
   if(b.id==='about'){
-    show('資料來源與限制',`<p>賽事資料按組別整理，優先採用大會資料及報名表。香港另參考 ${link('https://fitz.hk/hksports-timetable/','Fitz')}，台灣參考 ${link('https://running.biji.co/index.php?q=competition','運動筆記')}，日本參考 ${link('https://runjapan.jp/','Run Japan')}。澳門及韓國目前追蹤指定大會。</p><p>推薦排序優先考慮 10K、休閒、香港及較寬鬆嘅時限。組別分類屬編輯判斷。未標越野嘅賽事亦可能有斜路。</p><p>每日檢查部分公開頁面，並非實時庫存。賽曆登記期只代表平台列出嘅日期。未能核實嘅名額、時間及路線請向大會查詢。往屆熱度只供參考。</p><p>收藏同設定只喺本機保留。本站唔會代辦報名或收取費用。</p>`);return
+    show('資料來源與限制',`<p>賽事資料按組別整理，優先採用大會資料及報名表。香港另參考 ${link('https://www.startline.hk/2027','起跑線')} 同 ${link('https://fitz.hk/hksports-timetable/','Fitz')}，台灣參考 ${link('https://running.biji.co/index.php?q=competition','運動筆記')}，日本參考 ${link('https://runjapan.jp/','Run Japan')} 嘅首頁及地區賽曆。澳門及韓國目前追蹤指定大會。</p><p>推薦排序優先考慮 10K、休閒、香港及較寬鬆嘅時限。組別分類屬編輯判斷。未標越野嘅賽事亦可能有斜路。</p><p>每日檢查部分公開頁面，並非實時庫存。「賽曆登記期」按平台日期或公開報名狀態顯示。「未截止」只顯示有登記期或正在接受報名證據嘅項目，未必仲有位。未能核實嘅名額、時間及路線請向大會查詢。往屆熱度只供參考。</p><p>收藏同設定只喺本機保留。本站唔會代辦報名或收取費用。</p>`);return
   }
   if(d.view||['home','saved'].includes(b.id)){
+    if(view==='health'){view='log';historyReplace();window.scrollTo(0,0)}
     e.preventDefault();view=d.view||(b.id==='saved'?'saved':'list');tab='全部';chosen='';logDay=''
     if(b.id==='home'||b.closest('.empty'))reset()
     if(view==='calendar'&&f.month!==defaults.month)month=f.month
   }else if(d.quick){reset();tab=d.quick;order='最快截止'}
-  else if(d.tab){tab=d.tab;chosen='';if(tab==='待公布'&&view==='calendar')view='list'}
+  else if(d.tab){tab=d.tab;chosen='';if(view!=='calendar')f.month=defaults.month;if(tab==='待公布'&&view==='calendar')view='list'}
   else if(d.clear){f[d.clear]=defaults[d.clear];if(d.clear==='target')f.exact=false;applySettings();return}
   else if(b.id==='reset'){reset();if(modal.open)closeModal()}
   else if(d.move){const date=new Date(month+'-01');date.setUTCMonth(date.getUTCMonth()+Number(d.move));month=date.toISOString().slice(0,7);chosen='';f.month=defaults.month;save('settings',f)}

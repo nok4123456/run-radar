@@ -1,4 +1,5 @@
 // Offer calendar listings separately from organiser-confirmed facts.
+const {reason}=require('./monitor')
 const feeds={hk:'https://fitz.hk/hksports-timetable/',tw:'https://running.biji.co/index.php?q=competition',jp:'https://runjapan.jp/'}
 const plain=s=>s.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;|\u200b/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()
 const pad=n=>String(n).padStart(2,'0')
@@ -67,22 +68,81 @@ function jpPeriod(t){
   if(!m)throw Error('Run Japan dates')
   return {begin:jpTime(m[1]),end:jpTime(m[2])}
 }
-async function japan(html,get) {
-  const ids=[...new Set(Array.from(html.matchAll(/competitiondetail\.do\?raceId=(E\d+)/g),m=>m[1]))]
-  if(!ids.length) throw Error('Run Japan format')
-  const data=[]
-  for(const id of ids.filter(id=>!['E339150','E338650'].includes(id)).slice(0,10)){
-    const url=feeds.jp+'entry/runtes/smp/competitiondetail.do?raceId='+id+'&div=1'
-    try{
-      const t=plain(await get(url))
-      const d=t.match(/Marathons in Japan (.{1,135}?) Date .*?舉辦日 ([a-z]+ \d+ 20\d\d) Location .*?舉辦地 (.{1,92}?) , Japan/i)
-      if(!d||!/\b10\s?km\b/i.test(t)) continue
-      const day=jpTime(d[2]+' 00:00').slice(0,10)
-      if(day<'2027')continue
-      data.push({...listing('jp-'+id,'日本',d[3],d[1],day,10,url,feeds.jp),...jpPeriod(t),kind:'japan',check:'Run Japan',state:/An entry has been closed/i.test(t)?'closed':''})
-    }catch{console.warn('Skipped Japan listing',id)}
+const japanRegions=['01-07','08-14','15-24','25-30','31-39','40-47']
+const jpDistance=/(?:^|[^.\d])(8|9|10|11)(?:\.0)?\s*km\b/i
+function jpDetails(id,html,url){
+  const t=plain(html)
+  const d=t.match(/Marathons in Japan (.{1,145}?) Date .*?舉辦日 ([a-z]+ \d+ 20\d\d)(?: - ([a-z]+ \d+ 20\d\d))? Location .*?舉辦地 (.{1,92}?) , Japan/i)
+  if(!d)throw Error('Page changed')
+  const first=jpTime(d[2]+' 00:00').slice(0,10)
+  const last=d[3]?jpTime(d[3]+' 00:00').slice(0,10):first
+  if(!first.startsWith('2027-')||/\bski(?:ing)?\b|triathlon|cycling|swimming/i.test(d[1]))return []
+  const sections=Array.from(html.matchAll(/<dt\b[^>]*>([\s\S]*?)<\/dt>\s*<dd\b[^>]*>([\s\S]*?)<\/dd>/gi))
+  const groups=new Map()
+  for(const [,title,body] of sections){
+    const label=plain(title)
+    const km=+label.match(jpDistance)?.[1]
+    if(!km||/relay|walk|wheelchair|mile|[×x]\s*\d/i.test(label))continue
+    let day=first
+    if(first!==last){
+      const mark=label.match(/【(\d{1,2})\/(\d{1,2})】/)
+      if(!mark)throw Error('Date missing')
+      day=date(2027,...mark.slice(1))
+      if(day<first||day>last)throw Error('Invalid dates')
+    }
+    if(groups.has(km)){delete groups.get(km).limit;continue}
+    const period=jpPeriod(t)
+    if(period.begin>period.end||period.end.slice(0,10)>day)throw Error('Invalid dates')
+    const r={...listing('jp-'+id,'日本',d[4],d[1],day,km,url,feeds.jp),...period,
+      kind:'japan',check:'Run Japan',state:/An entry has been closed/i.test(t)?'closed':''}
+    if(/\bAnime\b|costume|character run/i.test(d[1]))r.tags.push('主題')
+    const time=plain(body).match(/Time Limit[：:]\s*(?:(\d+)\s*Hours?(?:\s+and)?)?\s*(?:(\d+)\s*Min(?:utes?)?\.?)?(?=\s*(?:$|[,＊*]))/i)
+    const minutes=Number(time?.[1]||0)*60+Number(time?.[2]||0)
+    if(minutes>0)r.limit=minutes
+    groups.set(km,r)
   }
-  return data
+  if(!sections.length&&jpDistance.test(t))throw Error('Page changed')
+  return [...groups.values()]
+}
+async function japan(html,get,known=[],warnings=[]){
+  const ids=new Set()
+  const add=s=>{for(const m of s.matchAll(/competitiondetail\.do\?raceId=(E\d+)/g))ids.add(m[1])}
+  add(html)
+  if(!ids.size)warnings.push('首頁格式改變')
+  const areas=[...japanRegions]
+  for(const area of areas){
+    try{
+      const page=await get(feeds.jp+'entry/runtes/smp/racesearchdetail.do?command=search&prefectureIds='+area)
+      const total=page.match(/class="sum-num">(\d+)</)?.[1]
+      if(!total)throw Error('Page changed')
+      const rows=page.split('class="event-region-section"').slice(1).filter(s=>s.includes('competitiondetail.do?raceId='))
+      const [low,high]=area.split('-').map(Number)
+      if(+total>rows.length&&rows.length>=10&&low<high){
+        const middle=Math.floor((low+high)/2)
+        areas.push(pad(low)+'-'+pad(middle),pad(middle+1)+'-'+pad(high))
+      }else if(rows.length!==Number(total))warnings.push(area+' 列表未讀齊')
+      for(const row of rows){
+        const distances=row.match(/class="event-distances">([\s\S]*?)<\/p>/)?.[1]
+        if(!distances||jpDistance.test(plain(distances)))add(row.split('</section>')[0])
+      }
+    }catch(e){warnings.push(area+' '+reason(e))}
+  }
+  for(const r of known)if(/^jp-E\d+$/.test(r.series))ids.add(r.series.slice(3))
+  const results=[]
+  ids.delete('E339150')
+  ids.delete('E338650')
+  if(ids.size>80)warnings.push('超過每日 80 個詳情頁上限')
+  const queue=[...ids].slice(0,80)
+  for(let i=0;i<queue.length;i+=3){
+    await Promise.all(queue.slice(i,i+3).map(async id=>{
+      const url=feeds.jp+'entry/runtes/smp/competitiondetail.do?raceId='+id+'&div=1'
+      try{
+        const rows=jpDetails(id,await get(url),url)
+        results.push(...rows)
+      }catch(e){warnings.push(id+' '+reason(e))}
+    }))
+  }
+  return results
 }
 function checkRace(r,html,form=''){
   const t=plain(html), f=plain(form)
@@ -121,4 +181,4 @@ function checkRace(r,html,form=''){
   else if(/本(?:屆)?(?:活動|賽事)(?:現已|決定|將會|已)延期/.test(t))value.state='postpone'
   return value
 }
-module.exports={feeds,hongKong,taiwan,japan,checkRace}
+module.exports={plain,feeds,hongKong,taiwan,japan,jpDetails,checkRace}

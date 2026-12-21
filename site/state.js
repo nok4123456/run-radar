@@ -14,9 +14,12 @@ function status(r,now=Date.now()){
   if (instant(r.begin,r)>now) return '即將開放'
   if (r.state==='wait') return '候補'
   if (r.failed) return '待核實'
-  if (r.list) return r.end?'賽曆登記期':'待核實'
+  if (r.list) return (r.end||r.state==='listed')?'賽曆登記期':'待核實'
   if (r.end||r.state==='form') return '報名期內'
   return r.method?'額滿即止':'待核實'
+}
+function withinPeriod(r,now=Date.now()){
+  return !r.failed&&['報名期內','賽曆登記期'].includes(status(r,now))
 }
 function budget(r,min){return r.limit?Math.round((r.limit-min*r.km/10)*10)/10:null}
 function pace(r){
@@ -24,4 +27,4 @@ function pace(r){
   return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')
 }
 function km(r){return r.km===21.0975?'半馬':r.km===42.195?'全馬':r.km+'K'}
-if (typeof module!=='undefined') module.exports={status,instant,isoAt,budget,pace,km}
+if (typeof module!=='undefined') module.exports={status,withinPeriod,instant,isoAt,budget,pace,km}
