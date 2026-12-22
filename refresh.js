@@ -148,6 +148,7 @@ async function update(previous,get=fetcher(),at=new Date().toISOString()){
       audit.warn(source,'部分組別原有嘅截止日期或名額狀態消失')
     }
   }
+  await require('./souvenirs').enrichSouvenirs(batch,prior,get,at,audit)
   const report=audit.report(batch)
   for(const s of report.sources)if(s.problem)issues.push(s.name)
   if(!batch.some(r=>r.checked===at&&!r.failed&&!r.list&&r.date)){

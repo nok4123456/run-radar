@@ -200,7 +200,7 @@ async function supplement(batch,prior,get,at,issues,audit=monitor(null,at)){
   }
   const ids=new Set(batch.map(r=>r.id))
   for(const r of prior.values())if(r.id.startsWith('sl-')&&!ids.has(r.id))batch.push({...r,failed:true})
-  for(const r of meta.other)batch.push(r)
+  for(const r of meta.other)batch.push({...r})
   for(const w of meta.watch){
     const announced=batch.find(r=>r.region==='香港'&&r.date&&r.km===w.km&&r.name.includes(w.match)&&r.date.startsWith('2027')&&!r.failed)
     if(announced){

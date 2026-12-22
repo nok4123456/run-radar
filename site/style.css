@@ -183,3 +183,19 @@ footer{justify-content:center;text-align:center}
 .entryBox p{color:var(--ink);margin:5px 0 0}
 .entryBox .link{margin:2px 0 0;min-height:30px}
 @media(max-width:760px){.end{padding-left:39%}.limit{max-width:38%}.end small{font-size:12px}.end .sourceStamp{font-size:11px}}
+
+.giftTag{background:#f0ebff;color:#59428e}
+.gifts{margin-top:22px;border-block:1px solid var(--line);padding:16px 0 10px}
+.gifts h3{margin:0;display:flex;align-items:center;justify-content:space-between}
+.gifts h3 small,.giftSource span{font-size:12px;color:var(--muted);font-weight:500}
+.gifts dl{margin:12px 0}.giftLine{display:grid;grid-template-columns:66px 1fr;gap:9px;align-items:start;font-size:14px}
+.giftLine+.giftLine{margin-top:10px}.giftLine dt{font-size:12px;font-weight:700;text-align:center;background:#def5eb;color:#075e4e;border-radius:5px;padding:2px 0}.giftLine dd{margin:0}
+.giftLine.finish dt{background:#eee9ff;color:#533788}.giftLine.extra dt{background:#edf1f4;color:#41555a}
+.giftLine.buy dt,.gifts .giftNotice{color:#7a4105;background:#fff0d9}.giftNotice{padding:8px 10px;border-radius:7px}
+.giftGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.giftGrid a{display:grid;align-content:start;border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none;overflow:hidden}
+.giftGrid a:only-child{grid-column:1/-1}.giftGrid a:hover,.giftGrid a:focus-visible{border-color:var(--teal);color:var(--teal)}
+.giftGrid img,.giftGrid small{display:grid;place-items:center;background:white;object-fit:contain;width:100%;height:clamp(100px,32vw,145px)}
+.giftGrid small{color:var(--muted);text-align:center;font-size:12px;padding:8px}.giftGrid a:only-child img{height:190px}
+.giftGrid span{font-weight:600;font-size:13px;text-align:center;padding:6px 3px;background:var(--paper)}
+.gifts summary{color:var(--teal);font-size:14px;font-weight:650;cursor:pointer;padding:12px 0 0}.gifts .giftSource{display:flex;align-items:center;flex-wrap:wrap;margin-bottom:0}.giftSource span{margin-left:auto}

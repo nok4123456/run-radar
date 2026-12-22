@@ -1,0 +1,334 @@
+{
+  "checked": "2026-12-21T16:58:25.213Z",
+  "sources": [
+    {
+      "key": "street",
+      "url": "https://werun.hk/race/HKS27-NR",
+      "groups": [
+        ["street","2027-02-14",10],
+        ["street-5","2027-02-14",5]
+      ],
+      "signals": ["社區跑 2027年2月14日","創意禮物二選一","活動運動袋","斑馬毛公仔肩掛飾","ASICS","限時內完成賽事","立體旋轉木馬造型獎牌","牛仔布Cap","休閒T-shirt","牛仔布手提袋","兩用掛繩"],
+      "items": {"pack":"ASICS 活動跑衫、號碼布。運動袋同斑馬毛公仔肩掛飾二揀一。","finish":"限時內跑完，可喺終點領取立體旋轉木馬獎牌。","buy":"休閒 T 恤、牛仔布帽、牛仔布手提袋、兩用掛繩。"},
+      "photos": [
+        ["活動跑衫","https://weruns3.obs.cn-east-3.myhuaweicloud.com/uploads/2026/10/f49360a579b3e596143d0d0b3ceec55e.png"],
+        ["限時完賽獎牌","https://weruns3.obs.cn-east-3.myhuaweicloud.com/uploads/2026/12/20888c9518a290bf318a40a716a3eca9.jpeg"],
+        ["運動袋 · 二揀一","https://weruns3.obs.cn-east-3.myhuaweicloud.com/uploads/2026/12/51be4258180a246f89e9a7069aeef44f.png"],
+        ["斑馬肩飾 · 二揀一","https://weruns3.obs.cn-east-3.myhuaweicloud.com/uploads/2026/12/fc79efdd8ea9ea2c2d50a3dcc8ed5b00.png"],
+        ["休閒 T 恤 · 加購","https://weruns3.obs.cn-east-3.myhuaweicloud.com/covers/2026/10/e9a4cb829d855c759a0d12cfa86370e3.png"],
+        ["牛仔布帽 · 加購","https://weruns3.obs.cn-east-3.myhuaweicloud.com/covers/2026/10/551f0f9bc361a808277e9ff22ce019bf.png"],
+        ["手提袋 · 加購","https://weruns3.obs.cn-east-3.myhuaweicloud.com/covers/2026/10/1b8017a7b4160eef49a1373b912fa045.png"],
+        ["兩用掛繩 · 加購","https://weruns3.obs.cn-east-3.myhuaweicloud.com/covers/2026/10/2e030372ac2c7d924da0c039c04df8a3.png"]
+      ]
+    },
+    {
+      "key": "inclusion",
+      "url": "https://werun.hk/race/HKS27-IR",
+      "groups": [
+        ["sl-streetathon-inclusion-run-2027-3","2027-04-18",3],
+        ["sl-streetathon-inclusion-run-2027-7","2027-04-18",7],
+        ["sl-streetathon-inclusion-run-2027-elite","2027-04-18",7]
+      ],
+      "signals": ["共融跑 2027年4月18日","創意禮物二選一","活動運動袋","斑馬毛公仔肩掛飾","ASICS","限時內完成賽事","立體旋轉木馬造型獎牌","牛仔布Cap","休閒T-shirt","牛仔布手提袋","兩用掛繩"],
+      "items": {"pack":"ASICS 活動跑衫、號碼布。運動袋同斑馬毛公仔肩掛飾二揀一。","finish":"限時內跑完，可喺終點領取立體旋轉木馬獎牌。","buy":"休閒 T 恤、牛仔布帽、牛仔布手提袋、兩用掛繩。"},
+      "photos": [
+        ["活動跑衫","https://weruns3.obs.cn-east-3.myhuaweicloud.com/uploads/2026/10/0c462ef7b076f826ecd0cc85e62b494e.png"],
+        ["限時完賽獎牌","https://weruns3.obs.cn-east-3.myhuaweicloud.com/uploads/2026/12/5b9e09ca912ec063fe6b4939d23cb973.jpeg"],
+        ["運動袋 · 二揀一","https://weruns3.obs.cn-east-3.myhuaweicloud.com/uploads/2026/12/51be4258180a246f89e9a7069aeef44f.png"],
+        ["斑馬肩飾 · 二揀一","https://weruns3.obs.cn-east-3.myhuaweicloud.com/uploads/2026/12/fc79efdd8ea9ea2c2d50a3dcc8ed5b00.png"],
+        ["休閒 T 恤 · 加購","https://weruns3.obs.cn-east-3.myhuaweicloud.com/covers/2026/10/811e70dba364015292bf2eff54d875be.png"],
+        ["牛仔布帽 · 加購","https://weruns3.obs.cn-east-3.myhuaweicloud.com/covers/2026/10/daa4c2d7fca0185af6fb7e99c44f192d.png"],
+        ["手提袋 · 加購","https://weruns3.obs.cn-east-3.myhuaweicloud.com/covers/2026/10/e66076ea3cb1b71524f78ffb364ec2ca.png"],
+        ["兩用掛繩 · 加購","https://weruns3.obs.cn-east-3.myhuaweicloud.com/covers/2026/10/35123273f645d2671d2080168b8ed29a.png"]
+      ]
+    },
+    {
+      "key": "joyful",
+      "url": "https://www.jmhf.org/joyfulcharityrun2027",
+      "groups": [
+        ["joyful","2027-02-28",10]
+      ],
+      "signals": ["慈善跑2027","所有參加者均會獲發活動紀念包","跑TEE及號碼布","完成賽事後將會派發紀念獎牌","尺碼分配"],
+      "items": {"pack":"活動紀念包、Eikowada 跑衫、晶片號碼布。跑衫尺碼視乎領取次序同存貨。","finish":"完賽後獲派一枚紀念獎牌。"},
+      "photos": [
+        ["大會跑衫示意","https://static.wixstatic.com/media/df7e3c_16ae5eccad8047e1b7b1a690e02723ea~mv2.png/v1/crop/x_0,y_222,w_2575,h_1439/fill/w_680,h_380,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/%E5%BF%83%E6%99%B4%E8%B7%912026_%E8%A1%AB%20(1)_pdf%20(3).png"],
+        ["完賽獎牌","https://static.wixstatic.com/media/df7e3c_34f1be54f637463c829eaa2e04418da9~mv2.jpeg/v1/crop/x_91,y_0,w_1365,h_1219/fill/w_437,h_390,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/WhatsApp%20Image%202026-12-15%20at%2010_33_40%20(1).jpeg"]
+      ]
+    },
+    {
+      "key": "love",
+      "url": "https://runwithlove.org.hk/zh-hant/event_details/#14",
+      "groups": [
+        ["love","2027-01-31",10],
+        ["love-5","2027-01-31",5]
+      ],
+      "signals": ["明愛之友慈善跑2027","活動T恤 索繩袋 棉質吸汗運動護腕 (1對) 水樽 太陽帽","+$150 個人化號碼布","完賽獎牌及電子證書"],
+      "items": {"pack":"活動 T 恤、索繩袋、一對棉質護腕、水樽同太陽帽。","finish":"完賽獎牌、電子證書。","buy":"加 HK$150 可自訂號碼布文字。"},
+      "photos": [
+        ["活動 T 恤","https://runwithlove.org.hk/cache/img/f9735fae407b815def0cb25bd912caff2f5e684401bc.png"],
+        ["索繩袋","https://runwithlove.org.hk/cache/img/f9735fae407b61a7dc5c86b5f813265f91af542ebbf1.png"],
+        ["護腕","https://runwithlove.org.hk/cache/img/f9735fae407bba78c56b07a027b36e7317089ba656cf.png"],
+        ["水樽","https://runwithlove.org.hk/cache/img/f9735fae407b2bcdb88cb6c6a89ace04e473be140144.png"],
+        ["太陽帽","https://runwithlove.org.hk/cache/img/f9735fae407b256c3fc71704ea6d4f16a036e79f80dd.png"],
+        ["完賽獎牌","https://runwithlove.org.hk/cache/img/f9735fae407b84395887f1d86ee29398fff61461b68b.png"]
+      ]
+    },
+    {
+      "key": "kai",
+      "url": "https://kaitakrun.sportsoho.com/",
+      "groups": [
+        ["kai","2027-02-21",10],
+        ["kai-challenge","2027-02-21",10]
+      ],
+      "signals": ["啟德飛步跑2027","由李寧贊助 活動紀念T恤","索繩袋","手袖 x 毛巾","完成獎牌 x1 (於完成賽事後派發)"],
+      "items": {"pack":"李寧紀念 T 恤、索繩袋、手袖同毛巾。","finish":"完成賽事後派發獎牌。"},
+      "photos": [
+        ["李寧紀念 T 恤","https://kaitakrun.sportsoho.com/sites/default/files/inline-images/ktr-tee.png"],
+        ["索繩袋","https://kaitakrun.sportsoho.com/sites/default/files/inline-images/ktr-drawstring-front_1.png"],
+        ["手袖","https://kaitakrun.sportsoho.com/sites/default/files/inline-images/kai-tak-run-sleeves-nobg.png"],
+        ["毛巾","https://kaitakrun.sportsoho.com/sites/default/files/inline-images/kai-tak-run-towel-nobg_0.png"]
+      ]
+    },
+    {
+      "key": "green",
+      "url": "https://hike.greenpower.org.hk/souvenir-and-prize",
+      "groups": [
+        ["hk-2027-aGlrZS5ncmVlbnBvd2VyLm9yZy5oay8-10","2027-01-30",10]
+      ],
+      "signals": ["2027年2月12日","紀念防水袋 5L","顏色隨機派發","T8紀念T恤","於時限內完成路程"],
+      "items": {"pack":"可選領 T8 紀念 T 恤同 5 公升防水袋，袋嘅顏色隨機。","finish":"限時內行完全程可獲完成獎牌。"},
+      "photos": [
+        ["T8 紀念 T 恤","https://cdn.prod.website-files.com/63a1684b0450fa0a9e2dfa95/6a9e4a365ff17987138c4571_T8%20Tshirt.png"],
+        ["5 公升防水袋","https://cdn.prod.website-files.com/63a1684b0450fa0a9e2dfa95/6ab4ec9553acb2cb31ef0991_waterproof-bag.jpg"],
+        ["完成獎牌","https://cdn.prod.website-files.com/63a1684b0450fa0a9e2dfa95/6ab4ec949eecbf5a590abe24_finisher-medal.jpg"]
+      ]
+    },
+    {
+      "key": "chest",
+      "url": "https://www.ccshkpgochallenge.com/",
+      "groups": [
+        ["chest","2027-01-31",10],
+        ["chest-21.0975","2027-01-31",21.0975]
+      ],
+      "signals": ["新鴻基地產慈善馬拉松2027","活動T恤","優惠券","禮券","行李牌","每位跑手賽後將獲完成獎牌"],
+      "items": {"pack":"活動 T 恤、號碼布、行李牌、運動用品同家電優惠券及一田禮券。","finish":"完成獎牌，另有飲品同香蕉。"}
+    },
+    {
+      "key": "schkm",
+      "url": "https://www.hkmarathon.com/zh-hant/race-information/",
+      "groups": [
+        ["schkm","2027-01-17",10],
+        ["schkm-21.0975","2027-01-17",21.0975],
+        ["schkm-42.195","2027-01-17",42.195]
+      ],
+      "signals": ["2027年1月17日","指定時限內完成賽事的參賽者將獲得電子成績證明書及完成獎牌"],
+      "items": {"finish":"所屬組別限時內完賽，可獲完成獎牌同電子成績證明書。"}
+    },
+    {
+      "key": "act",
+      "url": "https://www.acthk.org/event/p/3964",
+      "groups": [
+        ["hk-2027-d3d3LmFjdGhrLm9yZy9ldmVudC9wLzM5NjM-10","2027-01-01",10],
+        ["hk-2027-d3d3LmFjdGhrLm9yZy9ldmVudC9wLzM5NjM-21.0975","2027-01-01",21.0975],
+        ["hk-2027-d3d3LmFjdGhrLm9yZy9ldmVudC9wLzM5NjM-42.195","2027-01-01",42.195]
+      ],
+      "signals": ["皇者之戰馬拉松-跨越2026暨慶祝香港回歸祖國30周年","完成獎牌","電子證書","自費認購紀念T恤","HK$100","自費認購AKIV 藍色短褲"],
+      "items": {"finish":"完成獎牌、電子證書。","buy":"AKIV 紀念 T 恤 HK$100，另有其他款式同跑褲可供選購。"},
+      "photos": [
+        ["完成獎牌","https://d1ftqezafuywzr.cloudfront.net/files/edm/2026110302.jpeg?2026-11-17-171139"],
+        ["紀念 T 恤 · 加購","https://d1ftqezafuywzr.cloudfront.net/files/edm/2026110301.jpeg?2026-11-17-171139"]
+      ]
+    },
+    {
+      "key": "four",
+      "url": "https://www.fourtrailsmini.com/zh/%e6%9c%89%e9%97%9c%e5%8f%83%e8%b3%bd/%e5%a0%b1%e5%90%8d%e8%b2%bb%e5%8f%8a%e7%8d%8e%e9%a0%85/",
+      "groups": [
+        ["sl-four-trails-mini-hong-kong-trail-2027-16.4","2027-01-31",16.4],
+        ["sl-four-trails-mini-lantau-trail-2027-23","2027-04-25",23],
+        ["sl-four-trails-mini-maclehose-trail-2027-16","2027-04-04",16],
+        ["sl-four-trails-mini-wilson-trail-2027-17.4","2027-03-06",17.4]
+      ],
+      "signals": ["參加任何 一 場賽事","參加任何 二 場賽事","參加任何 三 場賽事","參加全部四場賽事","跑衫 Version 2027","500ml","首 300 位","防UV 手袖"],
+      "items": {"pack":"單場送 Spider 跑衫。報兩場送跑衫同 500 ml 軟水樽，三場改為跑褲同水樽，四場三樣都有。","extra":"首 300 名報齊四場嘅跑手可再揀頭燈或跑步腰帶，視乎名額。","buy":"另可加購防曬手袖同跑衫。"},
+      "photos": [
+        ["系列跑衫","https://www.fourtrailsmini.com/wp-content/uploads/2026/10/%E5%B0%88%E6%A5%AD%E8%B7%91%E8%A4%B2-2026-10-27T223954.173-400x284.jpg"],
+        ["跑褲 · 三或四場","https://www.fourtrailsmini.com/wp-content/uploads/2026/10/%E8%BF%B7%E5%9B%9B%E8%B7%91%E8%A4%B2%EF%BC%882027%EF%BC%89-%E5%A5%B3%E8%A3%9D%E5%89%8D-400x284.jpg"],
+        ["軟水樽 · 兩場起","https://www.fourtrailsmini.com/wp-content/uploads/2025/10/Spider-%E8%BB%9F%E6%B0%B4%E6%A8%BD%E9%80%A3%E9%98%B2%E5%A1%B5%E8%93%8B%E5%AD%90-3-400x284.jpeg"],
+        ["防曬手袖 · 加購","https://www.fourtrailsmini.com/wp-content/uploads/2026/10/%E8%BF%B7%E4%BD%A0%E5%9B%9B%E5%BE%91%E9%98%B2%E6%99%92%E6%89%8B%E8%A2%96-400x284.png"]
+      ]
+    },
+    {
+      "key": "salomon5",
+      "url": "https://www.salomon100.com/2027/Salomon5/",
+      "groups": [
+        ["hk-2027-d3d3LnNhbG9tb24xMDAuY29tLzIwMjcvU2Fsb21vbjI1Lw-5","2027-01-10",5]
+      ],
+      "signals": ["SALOMON香港動力5公里","2027年1月10日","Salomon 編織布袋","參賽Tee-Shirt","便携杯","頭帶","完賽帽、完賽紀念牌、電子證書"],
+      "items": {"pack":"Salomon 編織袋、參賽 T 恤、便攜杯、頭帶，另有贊助禮品同優惠券。","finish":"完賽帽、紀念牌同電子證書。"},
+      "photos": [
+        ["5K 跑衫正面","https://www.salomon100.com/2027/2027Salomon_files/image5Kteeshirt_f.png"],
+        ["5K 跑衫背面","https://www.salomon100.com/2027/2027Salomon_files/image5Kteeshirt_b.png"]
+      ]
+    },
+    {
+      "key": "salomon10",
+      "url": "https://www.salomon100.com/2027/Salomon10/",
+      "groups": [
+        ["hk-2027-d3d3LnNhbG9tb24xMDAuY29tLzIwMjcvU2Fsb21vbjI1Lw-10","2027-01-10",10]
+      ],
+      "signals": ["SALOMON香港動力10公里","2027年1月10日","Salomon 編織布袋","參賽Tee-Shirt","便携杯","頭帶","完賽帽、完賽紀念牌、電子證書"],
+      "items": {"pack":"Salomon 編織袋、參賽 T 恤、便攜杯、頭帶，另有贊助禮品同優惠券。","finish":"完賽帽、紀念牌同電子證書。"},
+      "photos": [
+        ["10K 活動 T 恤","https://www.salomon100.com/2027/2027Salomon_files/image25-10Kteeshirt.jpg"],
+        ["各組禮品對照","https://www.salomon100.com/2027/2027Salomon_files/imagegift.jpg"]
+      ]
+    },
+    {
+      "key": "pok",
+      "url": "https://pokoirun.hk/zh-hant/race-pack",
+      "groups": [
+        ["pok","2027-02-14",10]
+      ],
+      "signals": ["博愛中環慈善跑2027","選手包的領取通知"],
+      "items": {"pack":"主題跑衫、鞋袋、運動襪同毛巾。","finish":"完成獎牌。"},
+      "photos": [
+        ["跑手包及完成獎牌","https://pokoirun.hk/sites/default/files/2026-10/HLD%20CentralRun_Souvenir_resize.jpg"]
+      ]
+    },
+    {
+      "key": "samaritan",
+      "url": "https://runforlife2027.sportsoho.com/zh-hant/event-details/event-details",
+      "groups": [
+        ["samaritan","2027-03-21",10]
+      ],
+      "signals": ["撒記慈善陪你跑2027","賽事選手包"],
+      "items": {"pack":"活動毛巾、號碼布、贊助商試用品同優惠券。","finish":"完成獎牌。","buy":"AKIV 跑步背心另加 HK$298，義賣套裝喺活動現場購買。"},
+      "photos": [
+        ["跑手包及加購背心","https://runforlife2027.sportsoho.com/sites/default/files/inline-images/%E6%92%92%E8%A8%98%E6%85%88%E5%96%84%E8%B7%91SBHK%20RUN%202027_Racepack_1002_Race%20Pack%20%282%29%20%281%29.jpg"]
+      ]
+    },
+    {
+      "key": "heart",
+      "url": "https://worldheartdayrun.hk/zh-hant/event-details#race-pack",
+      "groups": [
+        ["sl-world-heart-day-run-2027-10","2027-01-10",10]
+      ],
+      "signals": ["世界心臟日2026-27","2027年1月10日","10公里","跑手包"],
+      "items": {"pack":"10K 組有雙肩跑步包、活動 T 恤、行李牌、貼紙同自訂號碼布。","extra":"另有紀念獎牌，派發條件請睇大會公布。"},
+      "photos": [
+        ["健心跑 10K 跑手包","https://worldheartdayrun.hk/sites/default/files/inline-images/WHD%202027_Website%20Souvenir%20Banner_10km_1.jpg"]
+      ]
+    },
+    {
+      "key": "walk",
+      "url": "https://friendshipwalk.skechers.com.hk/zh-hant/event-information#walk-kit",
+      "groups": [
+        ["walk-5","2027-04-11",5]
+      ],
+      "signals": ["Friendship Walk Hong Kong 2027","選手包"],
+      "items": {"pack":"SKECHERS 活動 T 恤、號碼布同電子證書，部分物品按組別派發。","finish":"活動完成獎牌。"},
+      "photos": [
+        ["選手包、數量及尺碼","https://friendshipwalk.skechers.com.hk/sites/default/files/styles/media_image_768px/public/2026-12/%E9%81%B8%E6%89%8B%E5%8C%85_03122026_CN.png?itok=b38R7jSK"]
+      ]
+    },
+    {
+      "key": "toypa",
+      "url": "https://toypa.sportsoho.com/zh-hant/event-details",
+      "groups": [
+        ["sl-toypa-charity-run-2027-5","2027-02-21",5]
+      ],
+      "signals": ["2027年2月21日","比賽免費贈送活動T裇","比賽免費贈送完成獎牌","限量紀念服裝網上慈善購買","專業跑步背心","運動襪","運動帽"],
+      "items": {"pack":"活動 T 恤，尺碼按存貨分配。","finish":"完成獎牌。","buy":"另售跑步背心、短褲、運動襪同跑帽。"},
+      "photos": [
+        ["活動 T 恤","https://toypa.sportsoho.com/sites/default/files/inline-images/event%20tee.png"],
+        ["獎牌","https://toypa.sportsoho.com/sites/default/files/inline-images/LOGO%E7%B8%AE%E5%B0%8F%E8%87%B3%E4%B8%AD%E5%BF%83%E5%9C%93%E5%9C%88%E5%85%A7%E7%9A%84%E7%8D%8E%E7%89%8C%E5%9C%96.png"],
+        ["短褲 · 加購","https://toypa.sportsoho.com/sites/default/files/inline-images/Shorts-01.jpg"],
+        ["跑帽 · 加購","https://toypa.sportsoho.com/sites/default/files/inline-images/Visor%20Cap-01.jpg"]
+      ]
+    },
+    {
+      "key": "space",
+      "url": "https://www.noracenogoal.com/nrng-races/spacetunnelrun",
+      "groups": [
+        ["sl-space-tunnel-run-2027-15","2027-02-21",15],
+        ["sl-space-tunnel-run-2027-6","2027-02-21",6]
+      ],
+      "signals": ["2027年2月21日","日本設計跑步背心","Red Bull","只選一項: 標語T恤、標語跑帽或標語保溫杯","完賽獎牌","電子證書"],
+      "items": {"pack":"日本設計跑步背心、Red Bull、號碼布同一年 NRNG Club 會籍。","finish":"完賽獎牌同電子證書，另有標語 T 恤、跑帽或保溫杯三揀一。"},
+      "photos": [
+        ["標語跑帽 · 三揀一","https://static.wixstatic.com/media/8ff0c5_3d1ae45ff7404927a796f976b84f6e22~mv2.png/v1/fill/w_280,h_280,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Slogan%20running%20cap.png"],
+        ["標語保溫杯 · 三揀一","https://static.wixstatic.com/media/8ff0c5_01708af346c74941939e9f4e9170b66e~mv2.png/v1/fill/w_280,h_280,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/I%20am%20just%20a%20runner%20tumbler.png"]
+      ]
+    },
+    {
+      "key": "west",
+      "url": "https://actionasiaevents.com/2027-hk50-west-hong-kong/",
+      "groups": [
+        ["hk-2027-YWN0aW9uYXNpYWV2ZW50cy5jb20vMjAyNy1oazUwLXdlc3QtaG9uZy1rb25nLw-11","2027-02-20",11]
+      ],
+      "signals": ["2027 - HK50 WEST","Souvenir shirt provided","Racing bib number with luggage tag","Finisher medal at finish line"],
+      "items": {"pack":"紀念跑衫、號碼布同行李牌。","finish":"衝線後領取完賽獎牌。"}
+    },
+    {
+      "key": "tailam",
+      "url": "https://actionasiaevents.com/2027-healthy-hike-run-tai-lam/",
+      "groups": [
+        ["sl-healthy-hike-run-tai-lam-2027-13","2027-03-14",13],
+        ["sl-healthy-hike-run-tai-lam-2027-19","2027-03-14",19],
+        ["sl-healthy-hike-run-tai-lam-2027-5","2027-03-14",5]
+      ],
+      "signals": ["2027 - Healthy Hike & Run Tai Lam","Souvenir shirt provided","Racing bib number with luggage tag","Finisher medal at finish line"],
+      "items": {"pack":"紀念跑衫、號碼布同行李牌。","finish":"衝線後領取完賽獎牌。"}
+    },
+    {
+      "key": "coast",
+      "url": "https://avohk.org/index.php/ccm_raceinfo/",
+      "groups": [
+        ["hk-2027-YXZvaGsub3JnL2luZGV4LnBocC9jY21fcmFjZWluZm8v-21.0975","2027-02-21",21.0975],
+        ["hk-2027-YXZvaGsub3JnL2luZGV4LnBocC9jY21fcmFjZWluZm8v-42.195","2027-02-21",42.195]
+      ],
+      "signals": ["China Coast Marathon 2027","Race TShirt and Discount Vouchers","All finishers will receive a finishers medal"],
+      "items": {"pack":"賽事 T 恤、號碼布及優惠券。","finish":"完成獎牌，另有水果同小食。"}
+    },
+    {
+      "key": "koth",
+      "url": "https://www.raceresults.com.hk/event/483",
+      "groups": [
+        ["sl-king-of-the-hills-hong-kong-island-2027-19.4","2027-04-04",19.4],
+        ["sl-king-of-the-hills-hong-kong-island-2027-31.2","2027-04-04",31.2],
+        ["sl-king-of-the-hills-lantau-2027-14","2027-01-10",14],
+        ["sl-king-of-the-hills-lantau-2027-35","2027-01-10",35],
+        ["sl-king-of-the-hills-tai-po-2027-16.9","2027-02-14",16.9],
+        ["sl-king-of-the-hills-tai-po-2027-35","2027-02-14",35]
+      ],
+      "signals": ["山野之王系列賽 2026/27","Each participant eligible to redeem a 26th edition race tee and a baggage tag"],
+      "items": {"extra":"大會列出第 26 屆跑衫同行李牌可供換領。報單站或系列時請核對換領安排。"}
+    },
+    {
+      "key": "ngr",
+      "url": "https://irunner.biji.co/2027NGR",
+      "groups": [
+        ["earth","2027-03-14",10],
+        ["earth-race","2027-03-14",10]
+      ],
+      "signals": ["2027國家地理路跑","10K 挑戰組","10K 慢跑組","活動紀念衫 ○ ○ ○ ○ ○ ○ ○","衣保袋 X ○ X ○ X ○ X","環保水杯 ○ ○ ○ ○ ○ ○ ○","完賽獎牌 ○ ○ ○ ○ ○ ○ ○","運動毛巾 ○ ○ ○ ○ ○ ○ ○","運動跑帽 ○ ○ ○ ○ ○ ○ X"],
+      "items": {"pack":"活動紀念衫、號碼布。賽前憑號碼布喺會場領取環保水杯。","finish":"10K 完賽後憑號碼布領取獎牌、運動毛巾同跑帽。","extra":"衣保袋限升級組。"},
+      "gallery": "https://irunner.biji.co/2027NGR?page=5614",
+      "photos": [
+        ["跑衫及尺碼","https://cdntwirunner.biji.co/reg/820/3a3242b0e78f8b7624afd13e9e9c5dde.webp"],
+        ["衣保袋 · 升級組","https://cdntwirunner.biji.co/reg/820/a400d4d0b4f737ab7a5e40b4967c9e24.webp"],
+        ["水杯、毛巾及跑帽","https://cdntwirunner.biji.co/reg/820/38cdfd826b4a1d1b9a8e496a93ad2400.webp"],
+        ["完賽獎牌","https://cdntwirunner.biji.co/reg/820/6624186d9b3e5ec4cfadac90ec1c662a.webp"]
+      ]
+    },
+    {
+      "key": "girls",
+      "url": "https://runforgirls.plan.org.hk/zh-hant/runforgirls/runners-pack",
+      "groups": [
+        ["hk-2027-d3d3LnBsYW4ub3JnLmhrL3poLyVFNiU4NCU5QiVFNSVBNSVCMyVFNSVBRCVBOSVFOCVCNSVCNyVFOCVCNyU5MS8-10","2027-03-14",10]
+      ],
+      "signals": ["2027","INNOTIER","高山杜鵑","護照印章","禮品包","計時晶片"],
+      "items": {"pack":"INNOTIER 紀念 T 恤以尼泊爾高山杜鵑為設計主題，另有晶片號碼布、行李標籤同贊助禮品。","finish":"完賽可領護照印章設計獎牌同禮品包。"}
+    }
+  ]
+}

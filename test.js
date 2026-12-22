@@ -343,3 +343,90 @@ test('a deadline passing during consecutive outages is logged once',()=>{
   assert.equal(transitions.length,1)
   assert.equal(transitions[0].from,at)
 })
+
+const {enrichSouvenirs,imageLinks,japanPrize}=require('./souvenirs')
+const kits=require('./souvenirs.json')
+const streetKit=kits.sources.find(x=>x.key==='street')
+const kitHTML=streetKit.signals.join(' ')+streetKit.photos.map(([,src])=>'<img src="'+src+'">').join('')
+async function kitCheck(row,html,previous=null,when=at){
+  const audit=require('./monitor').monitor(null,when)
+  const old=new Map(previous?[[previous.id,previous]]:[])
+  await enrichSouvenirs([row],old,async url=>{
+    assert.equal(url,streetKit.url)
+    if(!html)throw Error('403')
+    return html
+  },when,audit)
+  return audit.report([row]).sources
+}
+test('registration is independent from kit, finisher and add-on evidence',async()=>{
+  const row={...street,state:'full',checked:at,end:'2027-01-14'}
+  const before={...row}
+  const sources=await kitCheck(row,kitHTML)
+  const {souvenirs,...rest}=row
+  assert.deepEqual(rest,before)
+  assert.equal(sources[0].problem,'')
+  assert.match(souvenirs.items.pack,/二揀一/)
+  assert.match(souvenirs.items.finish,/限時/)
+  assert.match(souvenirs.items.buy,/掛繩/)
+  assert.equal(souvenirs.photos.length,8)
+  assert.equal(status(row,Date.parse(at)),'已額滿')
+})
+test('missing images and blocked pages preserve dated evidence without resetting the clock',async()=>{
+  const prior={...street}
+  await kitCheck(prior,kitHTML)
+  for(const body of [null,kitHTML.split('<img')[0],kitHTML.replace('ASICS','')]){
+    const row={...street}
+    const report=await kitCheck(row,body,prior,next)
+    assert(report[0].problem)
+    assert(row.souvenirs.stale)
+    assert.equal(row.souvenirs.at,at)
+    assert.equal(row.failed,undefined)
+    assert(!prior.souvenirs.stale)
+    await kitCheck(row,kitHTML,prior,next)
+    assert.equal(row.souvenirs.at,next)
+    assert(!row.souvenirs.stale)
+  }
+})
+test('different editions, distances and IDs do not inherit an old souvenir',async()=>{
+  for(const patch of [{date:'2028-02-14'},{km:11},{id:'unrelated'}]){
+    const r={...street,...patch,souvenirs:{items:{pack:'wrong'}}}
+    assert.equal((await kitCheck(r,kitHTML)).length,0)
+    assert(!r.souvenirs)
+  }
+})
+test('only catalogue photos in real image tags are matched, without scripts or pixels',()=>{
+  const html='<!--<img src="/old.png">--><script>"<img src=\'tracking.gif\'>"</script><img src="data:image/png,abc"><img src="/medal.jpg"><img data-src="tee.png">'
+  assert.deepEqual([...imageLinks(html,'https://example.org/run/')],['https://example.org/medal.jpg','https://example.org/run/tee.png'])
+  const seen=new Set()
+  for(const kit of kits.sources){
+    assert(kit.signals.length&&kit.items&&kit.url.startsWith('https://'))
+    for(const [id,date,km] of kit.groups){
+      assert(!seen.has(id)&&date.startsWith('2027-')&&km>0)
+      seen.add(id)
+    }
+    for(const [name,src] of kit.photos||[])assert(name&&new URL(src).protocol==='https:')
+  }
+})
+test('Run Japan prizes follow the exact 10K date and skip unrelated distance awards',()=>{
+  const r={km:10,date:'2027-04-24',url:'https://runjapan.jp/'}
+  const body='Marathons in Japan New Run Date 舉辦日 April 24 2027 Location 舉辦地 Tokyo , Japan 報名期間 December 1 2026 09:00 - March 22 2027 23:59 <dt>10km</dt><dd>Time Limit：2 hours</dd> 參與獎 42.195km: T-shirt, 10km: Original face towel, Fun Run (1.7km): Original hand towel Award Ceremony'
+  assert.deepEqual(japanPrize(body,r),{pack:'10K 組專屬面巾。'})
+  assert.throws(()=>japanPrize(body,{...r,date:'2027-04-25'}))
+  assert.throws(()=>japanPrize(body.replace('10km: Original','15km: Original'),r))
+  assert.equal(japanPrize(body.replace(/參與獎.*Award/,'參與獎 Available Award'),r),undefined)
+})
+
+test('newer gift descriptions, images and dates remain together when blocked or past race day',async()=>{
+  const saved={...street,souvenirs:{items:{pack:'新版跑衫'},photos:[['新圖','https://example.org/new.jpg']],at,url:streetKit.url,stale:false}}
+  const row={...street}
+  await kitCheck(row,null,saved,next)
+  assert.deepEqual(row.souvenirs,{...saved.souvenirs,stale:true})
+  assert.equal(saved.souvenirs.stale,false)
+  const archived={...street}
+  const sources=await kitCheck(archived,null,saved,'2027-02-15T12:00:00Z')
+  assert.equal(sources.length,0)
+  assert.deepEqual(archived.souvenirs,row.souvenirs)
+  const different={...street,km:3}
+  await kitCheck(different,null,saved,'2027-02-15T12:00:00Z')
+  assert.equal(different.souvenirs,undefined)
+})

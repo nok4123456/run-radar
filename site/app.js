@@ -24,7 +24,7 @@ const defaults={month:'所有月份',style:'所有性質',terrain:'所有路面'
 let f={...defaults,...load('settings',{})}, tab='全部',view='list',order='推薦排序',max=18,month='2027-01',mode='比賽日',chosen='',logDay='',logKind='全部變動',lastFocus
 const months=Array.from({length:12},(_,i)=>'2027-'+String(i+1).padStart(2,'0'))
 const nav={list:'賽事總覽',calendar:'賽事月曆',log:'更新紀錄'}
-const tabs=['全部','香港','海外旅跑','主題跑','越野跑','其他距離','待公布']
+const tabs=['全部','香港','海外旅跑','主題跑','越野跑','紀念品','其他距離','待公布']
 const timeLabel=r=>r.limit?pace(r)+' / km':r.suggest?'大會建議時間':''
 function deadline(r){
   if(r.watchMonth)return '上屆 '+Number(r.watchMonth.slice(-2))+' 月 · 今年未公布'
@@ -82,12 +82,13 @@ function entrySummary(r){
 function row(r){
   return `<article class="row"><div class="day"><b>${md(r.date)||(r.watchMonth?Number(r.watchMonth.slice(-2))+'月':'待定')}</b>${dayLabel(r.date)||(r.watchMonth?'上屆':'2027')}</div>
   <div><h3><button data-open="${esc(r.id)}">${title(r)}</button></h3>
-  <div class="meta"><span class="pin">${icon('pin',14)}${esc(r.region)} · ${esc(r.place)}</span>${tags(r)}</div></div>
+  <div class="meta"><span class="pin">${icon('pin',14)}${esc(r.region)} · ${esc(r.place)}</span>${tags(r)}${giftTag(r)}</div></div>
   <div class="limit">${r.limit?'<b>'+r.limit+' 分鐘</b>':r.suggest?'<b>建議 '+r.suggest+' 分</b>':'時限待核實'}<small>${timeLabel(r)|| (r.list?'賽曆資料':'查看大會資料')}</small></div>
   <div class="end">${badge(r)}<small>${esc(deadline(r))}</small>${r.date?'<small class="sourceStamp">'+esc(evidence(r))+'</small>':''}</div>
   ${book(r)}<span class="go">${icon('right',17)}</span></article>`
 }
 function matches(r){
+  if(tab==='紀念品'&&!r.souvenirs)return false
   if(view==='saved'&&!saved.has(r.id))return false
   if(tab==='其他距離'&&(r.region!=='香港'||[5,10,21.0975,42.195].includes(r.km)||r.km>=8&&r.km<=11))return false
   if(tab==='香港'&&r.region!=='香港'||tab==='海外旅跑'&&r.region==='香港'||tab==='主題跑'&&!r.tags.includes('主題')||tab==='越野跑'&&!r.tags.includes('越野')||tab==='待公布'&&r.date||tab==='即將截止'&&!soon(r)||tab==='報名期內'&&status(r)!==tab)return false
@@ -98,7 +99,7 @@ function matches(r){
   if(f.cut!==defaults.cut&&!(r.limit>=parseInt(f.cut)))return false
   if(f.exact&&(!r.limit||!f.target||budget(r,+f.target)<0))return false
   if(f.stage!==defaults.stage&&(f.stage==='未截止'?!withinPeriod(r):f.stage!==status(r)))return false
-  return !q||[r.name,r.group,r.region,r.place,r.original,r.route,km(r),r.tags].join(' ').toLowerCase().includes(q)
+  return !q||[r.name,r.group,r.region,r.place,r.original,r.route,km(r),r.tags,...Object.values(r.souvenirs?.items||{})].join(' ').toLowerCase().includes(q)
 }
 function rank(r){
   return (done(r)?1000:!r.date?400:0)+(r.km===10?0:r.km>11?120:35)+(r.list?45:0)+(r.tags.includes('越野')?100:0)+(r.tags.includes('競技')?17:0)+(r.tags.includes('休閒')?0:10)+(r.region==='香港'?0:6)+(r.limit>=120?0:r.limit>=100?5:12)+(status(r)==='待核實'?10:0)
@@ -239,6 +240,40 @@ function prefs(){
   <label class="check"><input type="checkbox" name="exact" ${f.exact?'checked':''}> 只睇時限足夠嘅組別</label><p>按相同配速推算各距離，不計爬升、起跑延誤及中途截跑。只儲存喺呢個瀏覽器。</p></form>`,'<button class="share" id="reset">重設</button><button class="primary" form="prefs">套用篩選</button>')
 }
 const fact=(a,b)=>`<div class="fact"><span>${esc(a)}</span><b>${esc(b)}</b></div>`
+function giftTag(r){
+  const n=r.souvenirs?.photos?.length
+  return r.souvenirs?'<span class="tag giftTag">紀念品'+(n?' · '+n+' 圖':'')+'</span>':''
+}
+function giftPanel(r){
+  if(!r.date)return ''
+  const s=r.souvenirs
+  if(!s)return '<h3>紀念品</h3><p>未有核實嘅組別清單，請睇'+link(r.url,'大會資料')+'</p>'
+  const labels={pack:'參賽包',finish:'完賽禮',extra:'領取條件',buy:'另行加購'}
+  const lines=Object.entries(labels).map(([k,label])=>s.items[k]?
+    '<div class="giftLine '+k+'"><dt>'+label+'</dt><dd>'+esc(s.items[k])+'</dd></div>':'').join('')
+  const photos=s.photos.filter(([,src])=>/^https:\/\//.test(src))
+  const gallery=rows=>'<div class="giftGrid">'+rows.map(([name,url])=>
+    '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'" aria-label="開啟大會原圖 · '+esc(name)+'">'+
+    '<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(url)+'">'+
+    '<span>'+esc(name)+' ↗</span></a>').join('')+'</div>'
+  const last=s.stale||old(s.at)
+  return '<section class="gifts" aria-label="賽事紀念品"><h3>紀念品'+(photos.length?' <small>撳圖放大 ↗</small>':'')+'</h3>'+
+    (last?'<p class="giftNotice">上次資料 · 今次未能核實，請以大會最新公布為準。</p>':'')+
+    '<dl>'+lines+'</dl>'+(photos.length?gallery(photos.slice(0,4)):'')+
+    (photos.length>4?'<details><summary>再睇 '+(photos.length-4)+' 張官方圖片</summary>'+gallery(photos.slice(4))+'</details>':'')+
+    '<p class="giftSource">'+link(s.url,'大會資料')+(s.gallery?link(s.gallery,'紀念品圖集'):'')+
+    '<span>'+(last?'上次核對 ':'來源核對 ')+esc(md(isoAt(s.at)))+'</span></p></section>'
+}
+// Keep the label and organiser link accessible if an external image disappears.
+modal.addEventListener('error',e=>{
+  if(!e.target.matches?.('.giftGrid img'))return
+  const card=e.target.parentElement
+  card.href=card.closest('.gifts').querySelector('.giftSource a:last-of-type').href
+  card.setAttribute('aria-label','圖片未能載入，查看大會資料 · '+card.textContent)
+  const fallback=document.createElement('small')
+  fallback.textContent='圖未能載入 · 睇大會頁'
+  e.target.replaceWith(fallback)
+},true)
 function detail(r){
   const delta=r.limit&&f.target?budget(r,Number(f.target)):null
   const cutoff=r.limit?r.limit+' 分鐘 · '+pace(r)+' / km':r.suggest?'建議 '+r.suggest+' 分鐘，實際時限待核實':'未核實'
@@ -258,6 +293,7 @@ function detail(r){
     </div>
     ${delta===null?'':`<p><b>按你嘅配速，${delta===0?'剛好達到時限，未有緩衝':delta>0?'有 '+delta+' 分鐘緩衝':'超時 '+(-delta)+' 分鐘'}。</b></p>`}
     ${r.limit&&!f.target?'<button class="link" id="pace">設定預計時間，計算緩衝 →</button>':''}
+    ${giftPanel(r)}
     <h3>路線與出發</h3><p>${esc(r.route||r.place+' · 詳細路線、爬升及中途關門請查大會資料。')}</p>
     ${r.note?'<p>'+esc(r.note)+'</p>':''}${link(r.map,'路線及詳情')}
     ${r.region!=='香港'?'<h3>旅跑安排</h3><p>'+esc(r.travel||'出發前請向主辦方核對海外報名渠道、付款方式、當地收件要求及最遲領包時間。')+'</p>':''}
@@ -275,10 +311,11 @@ function syncHash(){
     view='health';render();window.scrollTo(0,0);return
   }
   if(!id&&view==='health'&&!modal.open){view='log';render();return}
-  if(id==='hk-deadlines'){
+  if(id==='hk-deadlines'||id==='souvenirs'){
     f={...defaults,target:f.target};chosen=''
     for(const k of ['search','region','dist'])$('#'+k).value=''
-    view='list';tab='香港';order='最快截止';max=100;render();historyReplace()
+    view='list';tab=id==='souvenirs'?'紀念品':'香港'
+    order=id==='souvenirs'?'推薦排序':'最快截止';max=100;render();historyReplace()
     requestAnimationFrame(()=>$('#content .bar')?.scrollIntoView({block:'start'}))
     return
   }
